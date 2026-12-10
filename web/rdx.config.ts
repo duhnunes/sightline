@@ -55,8 +55,11 @@ export default defineConfig({
     title: 'Sightline', // Text beside the logo; empty or omitted shows only the logo.
     logo: Logo, // A React component that accepts className, not an image path.
     actions: {
-      // No GitHub link in the navbar: an omitted action stays hidden (the
-      // url must be an absolute URL or '#', even with visible: false).
+      // Sightline is open source since 1.0: the navbar links to its repo.
+      github: {
+        visible: true,
+        url: 'https://github.com/duhnunes/sightline',
+      },
       showToggleMode: true,
     },
   },
