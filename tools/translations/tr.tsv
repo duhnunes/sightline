@@ -1,0 +1,319 @@
+# Türkçe: English text <tab> translation. See tools/translations.py.
+Command failed (%d): %s	Komut başarısız oldu (%d): %s
+Could not read the views from the game (is multimon mode on?) - showing the saved file instead	Görünümler oyundan okunamadı (multimon modu açık mı?) - kayıtlı dosya gösteriliyor
+Could not read the game's configuration: %s	Oyunun yapılandırması okunamadı: %s
+Cannot read multimon_config.sii: %s	multimon_config.sii okunamıyor: %s
+The game kept a different HUD position than the file	Oyun, HUD için dosyadakinden farklı bir konum tuttu
+Loaded 1 view from the game	Oyundan 1 görünüm yüklendi
+Loaded %zu views from the game	Oyundan %zu görünüm yüklendi
+settings.ini: hotkey '%s' not understood - using %s	settings.ini: '%s' kısayolu anlaşılamadı - %s kullanılıyor
+Not a valid multimon_config: %s	Geçerli bir multimon_config değil: %s
+This layout has no views: the game needs at least one	Bu düzende görünüm yok: oyun en az bir tane gerektirir
+%s failed: could not read the running configuration	%s başarısız: çalışan yapılandırma okunamadı
+%s (%zu more)	%s (%zu tane daha)
+Undone	Geri alındı
+Redone	Yinelendi
+Not a multimon_config file	Bir multimon_config dosyası değil
+Could not read the running configuration (multimon save refused)	Çalışan yapılandırma okunamadı (multimon save reddedildi)
+Layout not saved: %s	Düzen kaydedilmedi: %s
+Layout '%s' updated with the current views	'%s' düzeni mevcut görünümlerle güncellendi
+Layout '%s' saved	'%s' düzeni kaydedildi
+Could not read layout '%s'	'%s' düzeni okunamadı
+Layout '%s' loaded - Save to keep it	'%s' düzeni yüklendi - Korumak için Kaydet
+Could not apply %s through the file	%s dosya üzerinden uygulanamadı
+The game kept %s = %s on '%s' (sent %s)	Oyun %s = %s değerini '%s' üzerinde tuttu (gönderilen: %s)
+Turn %s OFF on '%s'?	%s, '%s' üzerinde KAPATILSIN mı?
+Turn off anyway	Yine de kapat
+Cancel	İptal
+Panorama: %.0f\xC2\xB0 over %d views is not possible	Panorama: %.0f° için %d görünüm mümkün değil
+Panorama failed, views put back	Panorama başarısız, görünümler geri getirildi
+Panorama: %d views x %.1f\xC2\xB0 = %.0f\xC2\xB0%s	Panorama: %d görünüm x %.1f° = %.0f°%s
+, cabin hidden	, kabin gizli
+'%s' resized to %.2f%% x %.2f%% at %.2f%%, %.2f%%	'%s' boyutu %.2f%% x %.2f%% olarak, %.2f%%, %.2f%% konumunda ayarlandı
+'%s' moved to %.2f%%, %.2f%%	'%s' %.2f%%, %.2f%% konumuna taşındı
+HUD	HUD
+%s   left %.1f%%  top %.1f%%  width %.1f%%  height %.1f%%	%s   sol %.1f%%  üst %.1f%%  genişlik %.1f%%  yükseklik %.1f%%
+release to apply the new size	yeni boyutu uygulamak için bırakın
+Start from...	Şununla başla...
+Layouts	Düzenler
+Backups	Yedekler
+Settings	Ayarlar
+POSITION ON SCREEN	EKRANDAKİ KONUM
+Left	Sol
+Left edge of the view, from the left of the game window.	Görünümün sol kenarı, oyun penceresinin solundan.
+Top	Üst
+Top edge of the view, from the top of the game window.	Görünümün üst kenarı, oyun penceresinin üstünden.
+Width	Genişlik
+Width of the view, part of the game window's width.	Görünümün genişliği, oyun penceresi genişliğinin bir parçası.
+Height	Yükseklik
+Height of the view, part of the game window's height.	Görünümün yüksekliği, oyun penceresi yüksekliğinin bir parçası.
+DIRECTION	YÖN
+Turn	Döndür
+Turns the view: positive to the left, negative to the right.	Görünümü döndürür: pozitif sola, negatif sağa.
+Tilt	Eğ
+Tilts the view up or down.	Görünümü yukarı veya aşağı eğer.
+Roll	Yuvarla
+Rotates the view around its center.	Görünümü merkezi etrafında döndürür.
+FIELD OF VIEW	GÖRÜŞ ALANI
+Horizontal	Yatay
+Auto (0) = the game's own field of view.\nSet it and the vertical one follows the shape of the view.	Otomatik (0) = oyunun kendi görüş alanı.\nAyarlanırsa dikey olan görünümün şekline uyar.
+Vertical	Dikey
+Auto (0) = it follows the horizontal one and the shape of the view.\nSet it and the horizontal one follows instead.	Otomatik (0) = yatay olana ve görünümün şekline uyar.\nAyarlanırsa bunun yerine yatay olan uyar.
+CAMERA POSITION	KAMERA KONUMU
+Sideways	Yana
+Moves this view's camera: - left, + right.	Bu görünümün kamerasını taşır: - sol, + sağ.
+Up / down	Yukarı / aşağı
+Moves this view's camera: - down, + up.	Bu görünümün kamerasını taşır: - aşağı, + yukarı.
+Forward / back	İleri / geri
+Moves this view's camera: - forward, + back.	Bu görünümün kamerasını taşır: - ileri, + geri.
+WHAT IS DRAWN	ÇİZİLENLER
+Cabin interior	Kabin içi
+World outside	Dış dünya
+Advanced	Gelişmiş
+Turn, in views	Döndür, görünüm cinsinden
+Turns the view by whole views: 1 = one view to the side.\nMeasured with the primary view's field of view. Added to Turn.	Görünümü tam görünümler kadar döndürür: 1 = yana bir görünüm.\nAna görünümün görüş alanıyla ölçülür. Döndür'e eklenir.
+Tilt, in views	Eğ, görünüm cinsinden
+Tilts the view by whole views, measured with the primary view's field of view. Added to Tilt.	Görünümü tam görünümler kadar eğer, ana görünümün görüş alanıyla ölçülür. Eğ'e eklenir.
+Crop left	Sol kırpma
+Crop top	Üst kırpma
+Crop width	Kırpma genişliği
+Crop height	Kırpma yüksekliği
+%s\n\nIn multimon_config.sii: %s%s	%s\n\nmultimon_config.sii içinde: %s%s
+\nApplied when you let go: changing it live makes the game stutter.	\nBırakınca uygulanır: canlı değiştirmek oyunu takılttırır.
+\nWARNING: turning it off crashed the game in testing.	\nUYARI: kapatmak testlerde oyunu çökertti.
+Auto	Otomatik
+Back to the saved value: %s	Kayıtlı değere dön: %s
+Back to its first value: %s	İlk değerine dön: %s
+Back to	Şuna dön
+New view	Yeni görünüm
+Name	Ad
+Letters, digits and '_' only. 'ui' is reserved by the game.	Yalnızca harf, rakam ve '_'. 'ui' oyun tarafından ayrılmıştır.
+Part of the game window, in percent.	Oyun penceresinin bir parçası, yüzde olarak.
+Back to the suggestion	Öneriye dön
+Letters, digits and '_' only ('ui' is reserved).	Yalnızca harf, rakam ve '_' ('ui' ayrılmıştır).
+Add view	Görünüm ekle
+Added view '%s'	'%s' görünümü eklendi
+Could not rename '%s': the running layout could not be read	'%s' yeniden adlandırılamadı: çalışan düzen okunamadı
+View '%s' renamed to '%s'	'%s' görünümünün adı '%s' olarak değiştirildi
+Rename view	Görünümü yeniden adlandır
+Another view has this name.	Başka bir görünüm bu ada sahip.
+Rename	Yeniden adlandır
+The last view cannot be removed: the game needs at least one	Son görünüm kaldırılamaz: oyun en az bir tane gerektirir
+Removed '%s' - Ctrl+Z brings it back	'%s' kaldırıldı - Ctrl+Z geri getirir
+Primary view	Ana görünüm
+Its field of view is the base for 'in views' turns.\nUsually the center one.	Görüş alanı, 'görünüm cinsinden' dönüşlerin temelidir.\nGenellikle ortadaki.
+Make primary	Ana görünüm yap
+'%s' is now the primary view	'%s' artık ana görünüm
+The primary view's field of view is the base for 'in views' turns.\nUsually the center one.	Ana görünümün görüş alanı, 'görünüm cinsinden' dönüşlerin temelidir.\nGenellikle ortadaki.
+Remove view	Görünümü kaldır
+The game needs at least one view.	Oyun en az bir görünüm gerektirir.
+Delete key. Undo (Ctrl+Z) brings it back.	Delete tuşu. Geri al (Ctrl+Z) geri getirir.
+No views yet. Add one with + or pick a starting point in 'Start from...'.	Henüz görünüm yok. + ile bir tane ekleyin veya 'Şununla başla...' içinden bir başlangıç noktası seçin.
+Add a view	Görünüm ekle
+HUD: %s	HUD: %s
+Where the game draws its HUD and menus, across the game window.	Oyunun HUD'unu ve menülerini oyun penceresi boyunca nereye çizdiği.
+QUICK PLACES	HIZLI KONUMLAR
+The HUD is here now.\n	HUD şu an burada.\n
+Whole window	Tüm pencere
+whole window	tüm pencere
+Across the whole game window.	Tüm oyun penceresi boyunca.
+Over the view '%s': from %.1f %% to %.1f %% of the window.	'%s' görünümünün üzerinde: pencerenin %%%.1f ile %%%.1f arası.
+over '%s'	'%s' üzerinde
+Screen %d	Ekran %d
+screen %d	ekran %d
+Over this screen of the joined display (Settings: Screens side by side).	Birleşik ekranın bu ekranının üzerinde (Ayarlar: Yan yana ekranlar).
+Center third	Orta üçte bir
+center third	orta üçte bir
+On three screens: gauges and mirrors stay on the screen in front of you.	Üç ekranda: göstergeler ve aynalar önünüzdeki ekranda kalır.
+Now: a place of your own (below)	Şu an: size ait bir konum (aşağıda)
+POSITION	KONUM
+Left edge of the HUD, from the left of the game window.\n\nIn multimon_config.sii: normalized_ui_x	HUD'un sol kenarı, oyun penceresinin solundan.\n\nmultimon_config.sii içinde: normalized_ui_x
+Back to the saved value	Kayıtlı değere dön
+left edge back to the saved value	sol kenar kayıtlı değere döndü
+Width of the HUD. Left + width must stay inside the window.\n\nIn multimon_config.sii: normalized_ui_width	HUD'un genişliği. Sol + genişlik pencerenin içinde kalmalıdır.\n\nmultimon_config.sii içinde: normalized_ui_width
+width back to the saved value	genişlik kayıtlı değere döndü
+Type a name first.	Önce bir ad yazın.
+Letters, digits, space, - and _ only (up to 40).	Yalnızca harf, rakam, boşluk, - ve _ (en fazla 40).
+A layout named '%s' exists. Pick another name, or use Update on it.	'%s' adında bir düzen var. Başka bir ad seçin veya onda Güncelle'yi kullanın.
+three screens	üç ekran
+Save	Kaydet
+Layouts you keep and switch between. Load runs one now; Save makes it stick.	Sakladığınız ve aralarında geçiş yaptığınız düzenler. Yükle birini şimdi çalıştırır; Kaydet onu kalıcı yapar.
+YOUR LAYOUTS	DÜZENLERİNİZ
+Open folder	Klasörü aç
+Save current layout	Mevcut düzeni kaydet
+Layouts are plain .sii files: copy one into this folder\n(e.g. from a friend) and it shows up here.	Düzenler sıradan .sii dosyalarıdır: bu klasöre birini kopyalayın\n(örneğin bir arkadaştan) ve burada görünür.
+Load	Yükle
+Reload	Yeniden yükle
+Enter saves, Esc cancels	Enter kaydeder, Esc iptal eder
+Keep your first layout	İlk düzeninizi saklayın
+Save the layout running now and come back to it in one click.	Şu an çalışan düzeni kaydedin ve tek tıkla ona geri dönün.
+Delete '%s'?	'%s' silinsin mi?
+Replace '%s' with the layout running now?	'%s', şu an çalışan düzenle değiştirilsin mi?
+It goes to the Recycle Bin.	Geri Dönüşüm Kutusu'na gider.
+Its old views are lost.	Eski görünümleri kaybolur.
+Delete	Sil
+Replace	Değiştir
+Layout '%s' renamed to '%s'	'%s' düzeninin adı '%s' olarak değiştirildi
+Could not rename '%s': %s	'%s' yeniden adlandırılamadı: %s
+Enter renames, Esc cancels	Enter yeniden adlandırır, Esc iptal eder
+ACTIVE \xC2\xB7 CHANGED	ETKİN · DEĞİŞTİ
+ACTIVE	ETKİN
+This file cannot be read as a multimon_config.sii.	Bu dosya bir multimon_config.sii olarak okunamıyor.
+Run this layout again (drops the changes made since)	Bu düzeni yeniden çalıştır (o zamandan beri yapılan değişiklikleri atar)
+Run this layout now. Save makes it stick.	Bu düzeni şimdi çalıştır. Kaydet onu kalıcı yapar.
+Update with current layout	Mevcut düzenle güncelle
+Show in folder	Klasörde göster
+Layout '%s' moved to the Recycle Bin	'%s' düzeni Geri Dönüşüm Kutusu'na taşındı
+Could not delete '%s': %s	'%s' silinemedi: %s
+Original	Orijinal
+That copy is not a valid multimon_config	Bu kopya geçerli bir multimon_config değil
+That copy has no views: the game needs at least one	Bu kopyada görünüm yok: oyun en az bir tane gerektirir
+Restore failed: could not write the file	Geri yükleme başarısız: dosya yazılamadı
+Copy restored - it is your multimon_config.sii now	Kopya geri yüklendi - artık sizin multimon_config.sii dosyanız
+Every Save keeps a copy of multimon_config.sii as it was before. Restore puts one back.	Her Kaydet, multimon_config.sii'nin önceki halinin bir kopyasını saklar. Geri yükle birini geri getirir.
+KEEP	SAKLA
+Copies to keep	Saklanacak kopyalar
+One copy per Save; the oldest go first. The original is kept apart and never deleted.	Her Kaydet için bir kopya; en eskiler önce gider. Orijinal ayrı tutulur ve asla silinmez.
+Back to the default	Varsayılana dön
+COPIES	KOPYALAR
+The copies are plain .sii files. The original is kept apart and never deleted.	Kopyalar sıradan .sii dosyalarıdır. Orijinal ayrı tutulur ve asla silinmez.
+Restore	Geri yükle
+No copies yet. Sightline keeps one here every time you press Save.	Henüz kopya yok. Sightline, Kaydet'e her bastığınızda buraya bir tane saklar.
+Delete the original?	Orijinal silinsin mi?
+Restore the original?	Orijinal geri yüklensin mi?
+Delete the copy of %s?	%s tarihli kopya silinsin mi?
+Restore the copy of %s?	%s tarihli kopya geri yüklensin mi?
+It replaces multimon_config.sii now. Your current file is copied first.	Şimdi multimon_config.sii'nin yerine geçer. Mevcut dosyanız önce kopyalanır.
+Name the new layout: Enter saves, Esc cancels	Yeni düzene ad verin: Enter kaydeder, Esc iptal eder
+Layout '%s' saved from the copy of %s	'%s' düzeni %s tarihli kopyadan kaydedildi
+Your file before Sightline \xC2\xB7 	Sightline'dan önceki dosyanız ·
+Before a Save \xC2\xB7 	Bir Kaydet'ten önce ·
+KEPT	SAKLANDI
+Make this copy your multimon_config.sii again	Bu kopyayı yeniden multimon_config.sii dosyanız yap
+Save as layout	Düzen olarak kaydet
+Copy moved to the Recycle Bin	Kopya Geri Dönüşüm Kutusu'na taşındı
+Could not delete the copy: %s	Kopya silinemedi: %s
+One view	Tek görünüm
+A single view across the whole game window.	Tüm oyun penceresinde tek bir görünüm.
+Three screens	Üç ekran
+Left, center and right views, from the game's own triple-screen settings.	Oyunun kendi üçlü ekran ayarlarından sol, orta ve sağ görünümler.
+Three screens with dashboard	Gösterge panelli üç ekran
+Three screens plus a fourth view tilted down, with the cabin only.	Üç ekran artı aşağı eğik, yalnızca kabinli dördüncü bir görünüm.
+Replaces the views running now. Undo brings them back; the file only changes on Save.	Çalışan görünümlerin yerine geçer. Geri al onları geri getirir; dosya yalnızca Kaydet ile değişir.
+TEMPLATES	ŞABLONLAR
+Use	Kullan
+'%s' applied (HUD on the whole screen)	'%s' uygulandı (HUD tüm ekranda)
+PANORAMA	PANORAMA
+Views side by side, each turned so that together they cover part of the horizon.	Yan yana görünümler, birlikte ufkun bir kısmını kaplayacak şekilde her biri döndürülmüş.
+Views	Görünümler
+How many views side by side. Each one costs about one more frame of GPU work.	Yan yana kaç görünüm. Her biri yaklaşık bir kare daha GPU işi demektir.
+Total angle	Toplam açı
+360 with 4 views: all around the truck (street-view style).\n180 with 3 views: three screens around you.	4 görünümle 360: kamyonun tamamen çevresi (street view tarzı).\n3 görünümle 180: çevrenizde üç ekran.
+Each view covers	Her görünümün kapladığı
+Camera sideways	Kamera yana
+Camera up / down	Kamera yukarı / aşağı
+Camera forward / back	Kamera ileri / geri
+- left, + right	- sol, + sağ
+- down, + up (e.g. above the cab)	- aşağı, + yukarı (örneğin kabinin üstü)
+- forward, + back	- ileri, + geri
+Hide the cabin	Kabini gizle
+No cabin interior in any view, for a camera outside the truck.	Hiçbir görünümde kabin içi yok, kamyonun dışındaki bir kamera için.
+PREVIEW	ÖNİZLEME
+Build panorama	Panorama oluştur
+A view cannot cover 179\xC2\xB0 or more: add views or lower the angle.	Bir görünüm 179° veya daha fazlasını kaplayamaz: görünüm ekleyin veya açıyı azaltın.
+On your screens	Ekranlarınızda
+From above, the truck facing up	Yukarıdan, kamyon yukarı bakıyor
+Updates as you change the values above. Each wedge is where one view looks.	Yukarıdaki değerleri değiştirdikçe güncellenir. Her dilim bir görünümün baktığı yerdir.
+WINDOW	PENCERE
+Open / close Sightline	Sightline'ı aç / kapat
+The key combination that shows and hides this window.\nAvoid keys the game already uses: both would react.	Bu pencereyi gösteren ve gizleyen tuş kombinasyonu.\nOyunun zaten kullandığı tuşlardan kaçının: ikisi de tepki verir.
+Press the new keys... (Esc cancels)	Yeni tuşlara basın... (Esc iptal eder)
+Hotkey is now %s	Kısayol artık %s
+ON THE GAME SCREEN	OYUN EKRANINDA
+Show the views	Görünümleri göster
+Outlines every view on the game screen; the selected one is highlighted.\nDrag the inside of a view to move it, an edge or corner to resize it.\nEdges stick to the window, the screens, the other views and the HUD.\nHold Alt while dragging to place it freely, Ctrl to resize from the center.\nDelete removes the selected view.	Oyun ekranındaki her görünümün çevresini çizer; seçili olan vurgulanır.\nTaşımak için bir görünümün içini, boyutlandırmak için bir kenarını veya köşesini sürükleyin.\nKenarlar pencereye, ekranlara, diğer görünümlere ve HUD'a yapışır.\nSerbestçe yerleştirmek için sürüklerken Alt'ı, merkezden boyutlandırmak için Ctrl'yi basılı tutun.\nDelete seçili görünümü kaldırır.
+Show the HUD	HUD'u göster
+A yellow bar along the bottom of the game screen marks where the game\ndraws its HUD and menus (set on the HUD page).\nViews still stick to its edges when it is hidden.	Oyun ekranının altındaki sarı bir çubuk, oyunun HUD'unu ve\nmenülerini nereye çizdiğini gösterir (HUD sayfasında ayarlanır).\nGizliyken de görünümler onun kenarlarına yapışır.
+Screens side by side	Yan yana ekranlar
+For AMD Eyefinity / NVIDIA Surround, which join your screens into one big display:\nset how many identical screens you have, so the views snap where each one ends.\nWorks with any aspect ratio (16:9, 21:9). Not exact with bezel compensation on.\nLeave at 1 otherwise: separate screens are found automatically.	Ekranlarınızı tek büyük bir ekranda birleştiren AMD Eyefinity / NVIDIA Surround için:\nkaç tane aynı ekranınız olduğunu girin, böylece görünümler her birinin bittiği yere yapışır.\nHer en-boy oranıyla çalışır (16:9, 21:9). Çerçeve telafisi açıkken tam değildir.\nAksi halde 1'de bırakın: ayrı ekranlar otomatik bulunur.
+MULTIMON MODE	MULTIMON MODU
+Multimon mode	Multimon modu
+Back to a single screen: turns the game's custom multi-monitor mode off\n(r_multimon_mode 0). The game uses it from its next start: restart it now,\nor just close it. Your views stay in multimon_config.sii: turning the mode\non again brings them back.	Tek ekrana dönüş: oyunun özel çoklu monitör modunu kapatır\n(r_multimon_mode 0). Oyun bunu bir sonraki açılışta kullanır: şimdi yeniden başlatın\nya da sadece kapatın. Görünümleriniz multimon_config.sii içinde kalır: modu\nyeniden açmak onları geri getirir.
+On	Açık
+On from the next start	Bir sonraki açılışta açık
+Off	Kapalı
+r_multimon_mode %d in the game's config.cfg	Oyunun config.cfg dosyasında r_multimon_mode %d
+Turn off...	Kapat...
+Changes made in the console	Konsolda yapılan değişiklikler
+Typed multimon commands in the game's console with this window closed?\nRead the views again so Sightline shows what the game runs now.	Bu pencere kapalıyken oyunun konsoluna multimon komutları mı yazdınız?\nSightline'ın oyunun şu an kullandığını göstermesi için görünümleri yeniden okuyun.
+Read again from the game	Oyundan yeniden oku
+Turn multimon mode off?\nThe game uses one screen from its next start. Your progress\nis saved first, and your views stay in the file.	Multimon modu kapatılsın mı?\nOyun bir sonraki açılıştan itibaren tek ekran kullanır. İlerlemeniz\nönce kaydedilir ve görünümleriniz dosyada kalır.
+You have unsaved changes: Save them first, or they are lost.	Kaydedilmemiş değişiklikleriniz var: önce kaydedin, yoksa kaybolurlar.
+Turn off and restart	Kapat ve yeniden başlat
+The game closes and Steam opens it again.	Oyun kapanır ve Steam onu yeniden açar.
+Turn off and close the game	Kapat ve oyunu kapat
+ABOUT	HAKKINDA
+Unofficial community tool, not affiliated with or endorsed by SCS Software.	Resmi olmayan topluluk aracı; SCS Software ile bağlantılı değildir ve onun tarafından desteklenmez.
+Help:	Yardım:
+Opens the guide in your browser (the game goes to the background).	Kılavuzu tarayıcınızda açar (oyun arka plana geçer).
+Settings file:	Ayarlar dosyası:
+Shows the file in Explorer. Edit it with the game closed, or run `tspe reload sightline` after.	Dosyayı Gezgin'de gösterir. Oyun kapalıyken düzenleyin ya da sonra `tspe reload sightline` çalıştırın.
+Multimon mode is off. The game saves and closes...	Multimon modu kapalı. Oyun kaydediyor ve kapanıyor...
+Multimon mode is on. The game saves, closes and opens again...	Multimon modu açık. Oyun kaydediyor, kapanıyor ve yeniden açılıyor...
+Multimon mode is off. The game saves, closes and opens again...	Multimon modu kapalı. Oyun kaydediyor, kapanıyor ve yeniden açılıyor...
+Multimon mode is on: restart the game	Multimon modu açık: oyunu yeniden başlatın
+Turn on multimon mode (restarts the game)	Multimon modunu aç (oyunu yeniden başlatır)
+The game uses the new mode after a restart.	Oyun yeni modu yeniden başlatmadan sonra kullanır.
+Sightline edits the game's custom multi-monitor mode (r_multimon_mode 4).\nThis turns it on and restarts the game: it saves your progress,\ncloses, and Steam opens it again.	Sightline, oyunun özel çoklu monitör modunu düzenler (r_multimon_mode 4).\nBu onu açar ve oyunu yeniden başlatır: ilerlemenizi kaydeder,\nkapanır ve Steam onu yeniden açar.
+Undo	Geri al
+Redo	Yinele
+Revert	Değişiklikleri at
+Ctrl+Z	Ctrl+Z
+Ctrl+Y or Ctrl+Shift+Z	Ctrl+Y veya Ctrl+Shift+Z
+Back to the saved file	Kayıtlı dosyaya dönüldü
+Back to the saved file: drops the changes not saved yet (Undo brings them back).	Kayıtlı dosyaya döner: henüz kaydedilmemiş değişiklikleri atar (Geri al onları geri getirir).
+Nothing to revert: the game runs what the file has.	Atılacak bir şey yok: oyun dosyadakini kullanıyor.
+Saved to multimon_config.sii	multimon_config.sii dosyasına kaydedildi
+Write the views to multimon_config.sii (a copy of the old file is kept).	Görünümleri multimon_config.sii dosyasına yazar (eski dosyanın bir kopyası saklanır).
+Nothing to save: the game runs what the file has.	Kaydedilecek bir şey yok: oyun dosyadakini kullanıyor.
+Unsaved	Kaydedilmedi
+The game runs your changes; Save writes them to the file.	Oyun değişikliklerinizi kullanıyor; Kaydet onları dosyaya yazar.
+Changes apply live.	Değişiklikler anında uygulanır.
+The game console can't be used on this game version until TSPE is updated.	Oyun konsolu, TSPE güncellenene kadar bu oyun sürümünde kullanılamaz.
+Part of the view cone drawn on this monitor.	Görüş konisinin bu monitörde çizilen kısmı.
+Part of the view cone drawn on this monitor. Changes the aspect: correct with the FOV overrides.	Görüş konisinin bu monitörde çizilen kısmı. En-boy oranını değiştirir: görüş alanlarıyla düzeltin.
+Draw the cabin interior.	Kabin içini çiz.
+Draw the world outside the cabin (shadows still include it). Meant for a dashboard-only view.	Kabinin dışındaki dünyayı çiz (gölgeler onu yine de içerir). Yalnızca gösterge paneli görünümü içindir.
+Turning render_exterior OFF crashed the game in testing (ATS 1.62.1.1).\nIt is meant for a dashboard-only view. Save your work first.	render_exterior'u KAPATMAK testlerde oyunu çökertti (ATS 1.62.1.1).\nYalnızca gösterge paneli görünümü içindir. Önce çalışmanızı kaydedin.
+1 view	1 görünüm
+%zu views	%zu görünüm
+HUD whole window	HUD tüm pencere
+HUD center third	HUD orta üçte bir
+HUD %.0f-%.0f %%	HUD %.0f-%.0f %%
+cabin hidden	kabin gizli
+Today, %s	Bugün, %s
+Yesterday, %s	Dün, %s
+Jan	Oca
+Feb	Şub
+Mar	Mar
+Apr	Nis
+May	May
+Jun	Haz
+Jul	Tem
+Aug	Ağu
+Sep	Eyl
+Oct	Eki
+Nov	Kas
+Dec	Ara
+%s %s %s, %s	%s %s %s, %s
+%s %s, %s	%s %s, %s
+Language	Dil
+Same as the game (%s)	Oyunla aynı (%s)
+Translations made with AI: they may have mistakes.	Yapay zekâ ile çevrildi: hatalar içerebilir.
+%s is used by %s	%s, %s tarafından kullanılıyor
+%s types text, so it needs Ctrl or Alt	%s metin yazar, bu yüzden Ctrl veya Alt gerekir
+%s refused	%s reddedildi
+{key} is used by {plugin}	{key}, {plugin} tarafından kullanılıyor
+{key} types text, so it needs Ctrl or Alt	{key} metin yazar, bu yüzden Ctrl veya Alt gerekir
+using %s	%s kullanılıyor
+choose another hotkey in Settings	Ayarlar'da başka bir kısayol seçin

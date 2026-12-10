@@ -1,0 +1,319 @@
+# Français: English text <tab> translation. See tools/translations.py.
+Command failed (%d): %s	La commande a échoué (%d) : %s
+Could not read the views from the game (is multimon mode on?) - showing the saved file instead	Impossible de lire les vues du jeu (le mode multimon est-il activé ?) - affichage du fichier enregistré
+Could not read the game's configuration: %s	Impossible de lire la configuration du jeu : %s
+Cannot read multimon_config.sii: %s	Impossible de lire multimon_config.sii : %s
+The game kept a different HUD position than the file	Le jeu a gardé une position du HUD différente de celle du fichier
+Loaded 1 view from the game	1 vue chargée depuis le jeu
+Loaded %zu views from the game	%zu vues chargées depuis le jeu
+settings.ini: hotkey '%s' not understood - using %s	settings.ini : raccourci '%s' non compris - utilisation de %s
+Not a valid multimon_config: %s	multimon_config non valide : %s
+This layout has no views: the game needs at least one	Cette disposition n'a aucune vue : le jeu en a besoin d'au moins une
+%s failed: could not read the running configuration	%s a échoué : impossible de lire la configuration en cours
+%s (%zu more)	%s (%zu de plus)
+Undone	Annulé
+Redone	Rétabli
+Not a multimon_config file	Ce n'est pas un fichier multimon_config
+Could not read the running configuration (multimon save refused)	Impossible de lire la configuration en cours (multimon save refusé)
+Layout not saved: %s	Disposition non enregistrée : %s
+Layout '%s' updated with the current views	Disposition '%s' mise à jour avec les vues actuelles
+Layout '%s' saved	Disposition '%s' enregistrée
+Could not read layout '%s'	Impossible de lire la disposition '%s'
+Layout '%s' loaded - Save to keep it	Disposition '%s' chargée - Enregistrer pour la garder
+Could not apply %s through the file	Impossible d'appliquer %s par le fichier
+The game kept %s = %s on '%s' (sent %s)	Le jeu a gardé %s = %s sur '%s' (envoyé : %s)
+Turn %s OFF on '%s'?	DÉSACTIVER %s sur '%s' ?
+Turn off anyway	Désactiver quand même
+Cancel	Annuler
+Panorama: %.0f\xC2\xB0 over %d views is not possible	Panorama : %.0f° sur %d vues n'est pas possible
+Panorama failed, views put back	Le panorama a échoué, vues restaurées
+Panorama: %d views x %.1f\xC2\xB0 = %.0f\xC2\xB0%s	Panorama : %d vues x %.1f° = %.0f°%s
+, cabin hidden	, cabine masquée
+'%s' resized to %.2f%% x %.2f%% at %.2f%%, %.2f%%	'%s' redimensionnée à %.2f%% x %.2f%% en %.2f%%, %.2f%%
+'%s' moved to %.2f%%, %.2f%%	'%s' déplacée en %.2f%%, %.2f%%
+HUD	HUD
+%s   left %.1f%%  top %.1f%%  width %.1f%%  height %.1f%%	%s   gauche %.1f%%  haut %.1f%%  largeur %.1f%%  hauteur %.1f%%
+release to apply the new size	relâchez pour appliquer la nouvelle taille
+Start from...	Partir de...
+Layouts	Dispositions
+Backups	Sauvegardes
+Settings	Paramètres
+POSITION ON SCREEN	POSITION À L'ÉCRAN
+Left	Gauche
+Left edge of the view, from the left of the game window.	Bord gauche de la vue, depuis la gauche de la fenêtre du jeu.
+Top	Haut
+Top edge of the view, from the top of the game window.	Bord supérieur de la vue, depuis le haut de la fenêtre du jeu.
+Width	Largeur
+Width of the view, part of the game window's width.	Largeur de la vue, part de la largeur de la fenêtre du jeu.
+Height	Hauteur
+Height of the view, part of the game window's height.	Hauteur de la vue, part de la hauteur de la fenêtre du jeu.
+DIRECTION	DIRECTION
+Turn	Tourner
+Turns the view: positive to the left, negative to the right.	Tourne la vue : positif vers la gauche, négatif vers la droite.
+Tilt	Incliner
+Tilts the view up or down.	Incline la vue vers le haut ou le bas.
+Roll	Pivoter
+Rotates the view around its center.	Fait pivoter la vue autour de son centre.
+FIELD OF VIEW	CHAMP DE VISION
+Horizontal	Horizontal
+Auto (0) = the game's own field of view.\nSet it and the vertical one follows the shape of the view.	Auto (0) = le champ de vision du jeu.\nSi vous le réglez, le vertical suit la forme de la vue.
+Vertical	Vertical
+Auto (0) = it follows the horizontal one and the shape of the view.\nSet it and the horizontal one follows instead.	Auto (0) = il suit l'horizontal et la forme de la vue.\nSi vous le réglez, c'est l'horizontal qui suit.
+CAMERA POSITION	POSITION DE LA CAMÉRA
+Sideways	Latéral
+Moves this view's camera: - left, + right.	Déplace la caméra de cette vue : - gauche, + droite.
+Up / down	Haut / bas
+Moves this view's camera: - down, + up.	Déplace la caméra de cette vue : - bas, + haut.
+Forward / back	Avant / arrière
+Moves this view's camera: - forward, + back.	Déplace la caméra de cette vue : - avant, + arrière.
+WHAT IS DRAWN	CE QUI EST DESSINÉ
+Cabin interior	Intérieur de la cabine
+World outside	Monde extérieur
+Advanced	Avancé
+Turn, in views	Tourner, en vues
+Turns the view by whole views: 1 = one view to the side.\nMeasured with the primary view's field of view. Added to Turn.	Tourne la vue de vues entières : 1 = une vue sur le côté.\nMesuré avec le champ de vision de la vue principale. S'ajoute à Tourner.
+Tilt, in views	Incliner, en vues
+Tilts the view by whole views, measured with the primary view's field of view. Added to Tilt.	Incline la vue de vues entières, mesuré avec le champ de vision de la vue principale. S'ajoute à Incliner.
+Crop left	Recadrage gauche
+Crop top	Recadrage haut
+Crop width	Largeur du recadrage
+Crop height	Hauteur du recadrage
+%s\n\nIn multimon_config.sii: %s%s	%s\n\nDans multimon_config.sii : %s%s
+\nApplied when you let go: changing it live makes the game stutter.	\nAppliqué au relâchement : le changer en direct fait saccader le jeu.
+\nWARNING: turning it off crashed the game in testing.	\nATTENTION : le désactiver a fait planter le jeu pendant les tests.
+Auto	Auto
+Back to the saved value: %s	Revenir à la valeur enregistrée : %s
+Back to its first value: %s	Revenir à la première valeur : %s
+Back to	Revenir à
+New view	Nouvelle vue
+Name	Nom
+Letters, digits and '_' only. 'ui' is reserved by the game.	Lettres, chiffres et '_' seulement. 'ui' est réservé par le jeu.
+Part of the game window, in percent.	Partie de la fenêtre du jeu, en pourcentage.
+Back to the suggestion	Revenir à la suggestion
+Letters, digits and '_' only ('ui' is reserved).	Lettres, chiffres et '_' seulement ('ui' est réservé).
+Add view	Ajouter la vue
+Added view '%s'	Vue '%s' ajoutée
+Could not rename '%s': the running layout could not be read	Impossible de renommer '%s' : la disposition en cours n'a pas pu être lue
+View '%s' renamed to '%s'	Vue '%s' renommée en '%s'
+Rename view	Renommer la vue
+Another view has this name.	Une autre vue porte ce nom.
+Rename	Renommer
+The last view cannot be removed: the game needs at least one	La dernière vue ne peut pas être supprimée : le jeu en a besoin d'au moins une
+Removed '%s' - Ctrl+Z brings it back	'%s' supprimée - Ctrl+Z la ramène
+Primary view	Vue principale
+Its field of view is the base for 'in views' turns.\nUsually the center one.	Son champ de vision sert de base aux rotations 'en vues'.\nEn général celle du centre.
+Make primary	Rendre principale
+'%s' is now the primary view	'%s' est maintenant la vue principale
+The primary view's field of view is the base for 'in views' turns.\nUsually the center one.	Le champ de vision de la vue principale sert de base aux rotations 'en vues'.\nEn général celle du centre.
+Remove view	Supprimer la vue
+The game needs at least one view.	Le jeu a besoin d'au moins une vue.
+Delete key. Undo (Ctrl+Z) brings it back.	Touche Suppr. Annuler (Ctrl+Z) la ramène.
+No views yet. Add one with + or pick a starting point in 'Start from...'.	Aucune vue pour l'instant. Ajoutez-en une avec + ou choisissez un point de départ dans 'Partir de...'.
+Add a view	Ajouter une vue
+HUD: %s	HUD : %s
+Where the game draws its HUD and menus, across the game window.	Où le jeu dessine son HUD et ses menus, sur la largeur de la fenêtre du jeu.
+QUICK PLACES	EMPLACEMENTS RAPIDES
+The HUD is here now.\n	Le HUD est ici maintenant.\n
+Whole window	Fenêtre entière
+whole window	fenêtre entière
+Across the whole game window.	Sur toute la fenêtre du jeu.
+Over the view '%s': from %.1f %% to %.1f %% of the window.	Sur la vue '%s' : de %.1f %% à %.1f %% de la fenêtre.
+over '%s'	sur '%s'
+Screen %d	Écran %d
+screen %d	écran %d
+Over this screen of the joined display (Settings: Screens side by side).	Sur cet écran de l'affichage combiné (Paramètres : Écrans côte à côte).
+Center third	Tiers central
+center third	tiers central
+On three screens: gauges and mirrors stay on the screen in front of you.	Sur trois écrans : compteurs et rétroviseurs restent sur l'écran devant vous.
+Now: a place of your own (below)	Maintenant : un emplacement personnel (ci-dessous)
+POSITION	POSITION
+Left edge of the HUD, from the left of the game window.\n\nIn multimon_config.sii: normalized_ui_x	Bord gauche du HUD, depuis la gauche de la fenêtre du jeu.\n\nDans multimon_config.sii : normalized_ui_x
+Back to the saved value	Revenir à la valeur enregistrée
+left edge back to the saved value	bord gauche revenu à la valeur enregistrée
+Width of the HUD. Left + width must stay inside the window.\n\nIn multimon_config.sii: normalized_ui_width	Largeur du HUD. Gauche + largeur doit rester dans la fenêtre.\n\nDans multimon_config.sii : normalized_ui_width
+width back to the saved value	largeur revenue à la valeur enregistrée
+Type a name first.	Saisissez d'abord un nom.
+Letters, digits, space, - and _ only (up to 40).	Lettres, chiffres, espace, - et _ seulement (jusqu'à 40).
+A layout named '%s' exists. Pick another name, or use Update on it.	Une disposition nommée '%s' existe. Choisissez un autre nom ou utilisez Mettre à jour sur celle-ci.
+three screens	trois écrans
+Save	Enregistrer
+Layouts you keep and switch between. Load runs one now; Save makes it stick.	Des dispositions que vous gardez et entre lesquelles vous passez. Charger en lance une ; Enregistrer la conserve.
+YOUR LAYOUTS	VOS DISPOSITIONS
+Open folder	Ouvrir le dossier
+Save current layout	Enregistrer la disposition actuelle
+Layouts are plain .sii files: copy one into this folder\n(e.g. from a friend) and it shows up here.	Les dispositions sont de simples fichiers .sii : copiez-en un dans ce dossier\n(par exemple d'un ami) et il apparaît ici.
+Load	Charger
+Reload	Recharger
+Enter saves, Esc cancels	Entrée enregistre, Échap annule
+Keep your first layout	Gardez votre première disposition
+Save the layout running now and come back to it in one click.	Enregistrez la disposition en cours et revenez-y en un clic.
+Delete '%s'?	Supprimer '%s' ?
+Replace '%s' with the layout running now?	Remplacer '%s' par la disposition en cours ?
+It goes to the Recycle Bin.	Il va dans la Corbeille.
+Its old views are lost.	Ses anciennes vues sont perdues.
+Delete	Supprimer
+Replace	Remplacer
+Layout '%s' renamed to '%s'	Disposition '%s' renommée en '%s'
+Could not rename '%s': %s	Impossible de renommer '%s' : %s
+Enter renames, Esc cancels	Entrée renomme, Échap annule
+ACTIVE \xC2\xB7 CHANGED	ACTIF · MODIFIÉ
+ACTIVE	ACTIF
+This file cannot be read as a multimon_config.sii.	Ce fichier ne peut pas être lu comme un multimon_config.sii.
+Run this layout again (drops the changes made since)	Relancer cette disposition (abandonne les changements faits depuis)
+Run this layout now. Save makes it stick.	Lancer cette disposition maintenant. Enregistrer la conserve.
+Update with current layout	Mettre à jour avec la disposition actuelle
+Show in folder	Afficher dans le dossier
+Layout '%s' moved to the Recycle Bin	Disposition '%s' déplacée dans la Corbeille
+Could not delete '%s': %s	Impossible de supprimer '%s' : %s
+Original	Original
+That copy is not a valid multimon_config	Cette copie n'est pas un multimon_config valide
+That copy has no views: the game needs at least one	Cette copie n'a aucune vue : le jeu en a besoin d'au moins une
+Restore failed: could not write the file	La restauration a échoué : impossible d'écrire le fichier
+Copy restored - it is your multimon_config.sii now	Copie restaurée - c'est maintenant votre multimon_config.sii
+Every Save keeps a copy of multimon_config.sii as it was before. Restore puts one back.	Chaque Enregistrer garde une copie de multimon_config.sii telle qu'elle était. Restaurer en remet une.
+KEEP	CONSERVER
+Copies to keep	Copies à conserver
+One copy per Save; the oldest go first. The original is kept apart and never deleted.	Une copie par Enregistrer ; les plus anciennes partent d'abord. L'original est gardé à part et jamais supprimé.
+Back to the default	Revenir à la valeur par défaut
+COPIES	COPIES
+The copies are plain .sii files. The original is kept apart and never deleted.	Les copies sont de simples fichiers .sii. L'original est gardé à part et jamais supprimé.
+Restore	Restaurer
+No copies yet. Sightline keeps one here every time you press Save.	Aucune copie pour l'instant. Sightline en garde une ici à chaque fois que vous appuyez sur Enregistrer.
+Delete the original?	Supprimer l'original ?
+Restore the original?	Restaurer l'original ?
+Delete the copy of %s?	Supprimer la copie de %s ?
+Restore the copy of %s?	Restaurer la copie de %s ?
+It replaces multimon_config.sii now. Your current file is copied first.	Elle remplace multimon_config.sii maintenant. Votre fichier actuel est copié d'abord.
+Name the new layout: Enter saves, Esc cancels	Nommez la nouvelle disposition : Entrée enregistre, Échap annule
+Layout '%s' saved from the copy of %s	Disposition '%s' enregistrée depuis la copie de %s
+Your file before Sightline \xC2\xB7 	Votre fichier avant Sightline ·
+Before a Save \xC2\xB7 	Avant un Enregistrer ·
+KEPT	CONSERVÉE
+Make this copy your multimon_config.sii again	Refaire de cette copie votre multimon_config.sii
+Save as layout	Enregistrer comme disposition
+Copy moved to the Recycle Bin	Copie déplacée dans la Corbeille
+Could not delete the copy: %s	Impossible de supprimer la copie : %s
+One view	Une vue
+A single view across the whole game window.	Une seule vue sur toute la fenêtre du jeu.
+Three screens	Trois écrans
+Left, center and right views, from the game's own triple-screen settings.	Vues gauche, centrale et droite, d'après les réglages triple écran du jeu.
+Three screens with dashboard	Trois écrans avec tableau de bord
+Three screens plus a fourth view tilted down, with the cabin only.	Trois écrans plus une quatrième vue inclinée vers le bas, avec la cabine seulement.
+Replaces the views running now. Undo brings them back; the file only changes on Save.	Remplace les vues en cours. Annuler les ramène ; le fichier ne change qu'à l'Enregistrement.
+TEMPLATES	MODÈLES
+Use	Utiliser
+'%s' applied (HUD on the whole screen)	'%s' appliqué (HUD sur tout l'écran)
+PANORAMA	PANORAMA
+Views side by side, each turned so that together they cover part of the horizon.	Des vues côte à côte, chacune tournée pour couvrir ensemble une partie de l'horizon.
+Views	Vues
+How many views side by side. Each one costs about one more frame of GPU work.	Combien de vues côte à côte. Chacune coûte environ une image de travail GPU en plus.
+Total angle	Angle total
+360 with 4 views: all around the truck (street-view style).\n180 with 3 views: three screens around you.	360 avec 4 vues : tout autour du camion (style street view).\n180 avec 3 vues : trois écrans autour de vous.
+Each view covers	Chaque vue couvre
+Camera sideways	Caméra latérale
+Camera up / down	Caméra haut / bas
+Camera forward / back	Caméra avant / arrière
+- left, + right	- gauche, + droite
+- down, + up (e.g. above the cab)	- bas, + haut (par exemple au-dessus de la cabine)
+- forward, + back	- avant, + arrière
+Hide the cabin	Masquer la cabine
+No cabin interior in any view, for a camera outside the truck.	Pas d'intérieur de cabine dans aucune vue, pour une caméra hors du camion.
+PREVIEW	APERÇU
+Build panorama	Créer le panorama
+A view cannot cover 179\xC2\xB0 or more: add views or lower the angle.	Une vue ne peut pas couvrir 179° ou plus : ajoutez des vues ou réduisez l'angle.
+On your screens	Sur vos écrans
+From above, the truck facing up	Vu d'en haut, le camion vers le haut
+Updates as you change the values above. Each wedge is where one view looks.	Se met à jour quand vous changez les valeurs ci-dessus. Chaque secteur est la direction d'une vue.
+WINDOW	FENÊTRE
+Open / close Sightline	Ouvrir / fermer Sightline
+The key combination that shows and hides this window.\nAvoid keys the game already uses: both would react.	La combinaison de touches qui affiche et masque cette fenêtre.\nÉvitez les touches déjà utilisées par le jeu : les deux réagiraient.
+Press the new keys... (Esc cancels)	Appuyez sur les nouvelles touches... (Échap annule)
+Hotkey is now %s	Le raccourci est maintenant %s
+ON THE GAME SCREEN	SUR L'ÉCRAN DU JEU
+Show the views	Afficher les vues
+Outlines every view on the game screen; the selected one is highlighted.\nDrag the inside of a view to move it, an edge or corner to resize it.\nEdges stick to the window, the screens, the other views and the HUD.\nHold Alt while dragging to place it freely, Ctrl to resize from the center.\nDelete removes the selected view.	Entoure chaque vue sur l'écran du jeu ; celle sélectionnée est mise en évidence.\nFaites glisser l'intérieur d'une vue pour la déplacer, un bord ou un coin pour la redimensionner.\nLes bords s'aimantent à la fenêtre, aux écrans, aux autres vues et au HUD.\nMaintenez Alt en glissant pour la placer librement, Ctrl pour redimensionner depuis le centre.\nSuppr supprime la vue sélectionnée.
+Show the HUD	Afficher le HUD
+A yellow bar along the bottom of the game screen marks where the game\ndraws its HUD and menus (set on the HUD page).\nViews still stick to its edges when it is hidden.	Une barre jaune en bas de l'écran du jeu indique où le jeu\ndessine son HUD et ses menus (réglé sur la page HUD).\nLes vues s'aimantent toujours à ses bords quand elle est masquée.
+Screens side by side	Écrans côte à côte
+For AMD Eyefinity / NVIDIA Surround, which join your screens into one big display:\nset how many identical screens you have, so the views snap where each one ends.\nWorks with any aspect ratio (16:9, 21:9). Not exact with bezel compensation on.\nLeave at 1 otherwise: separate screens are found automatically.	Pour AMD Eyefinity / NVIDIA Surround, qui réunissent vos écrans en un seul grand affichage :\nindiquez combien d'écrans identiques vous avez, pour que les vues s'aimantent là où chacun se termine.\nFonctionne avec tout format (16:9, 21:9). Pas exact avec la compensation des bordures activée.\nSinon, laissez 1 : les écrans séparés sont détectés automatiquement.
+MULTIMON MODE	MODE MULTIMON
+Multimon mode	Mode multimon
+Back to a single screen: turns the game's custom multi-monitor mode off\n(r_multimon_mode 0). The game uses it from its next start: restart it now,\nor just close it. Your views stay in multimon_config.sii: turning the mode\non again brings them back.	Retour à un seul écran : désactive le mode multi-écran personnalisé du jeu\n(r_multimon_mode 0). Le jeu l'utilise dès son prochain démarrage : redémarrez-le maintenant\nou fermez-le simplement. Vos vues restent dans multimon_config.sii : réactiver le mode\nles ramène.
+On	Activé
+On from the next start	Activé au prochain démarrage
+Off	Désactivé
+r_multimon_mode %d in the game's config.cfg	r_multimon_mode %d dans le config.cfg du jeu
+Turn off...	Désactiver...
+Changes made in the console	Changements faits dans la console
+Typed multimon commands in the game's console with this window closed?\nRead the views again so Sightline shows what the game runs now.	Des commandes multimon tapées dans la console du jeu avec cette fenêtre fermée ?\nRelisez les vues pour que Sightline montre ce que le jeu utilise maintenant.
+Read again from the game	Relire depuis le jeu
+Turn multimon mode off?\nThe game uses one screen from its next start. Your progress\nis saved first, and your views stay in the file.	Désactiver le mode multimon ?\nLe jeu utilise un seul écran dès son prochain démarrage. Votre progression\nest enregistrée d'abord, et vos vues restent dans le fichier.
+You have unsaved changes: Save them first, or they are lost.	Vous avez des changements non enregistrés : enregistrez-les d'abord, sinon ils sont perdus.
+Turn off and restart	Désactiver et redémarrer
+The game closes and Steam opens it again.	Le jeu se ferme et Steam le rouvre.
+Turn off and close the game	Désactiver et fermer le jeu
+ABOUT	À PROPOS
+Unofficial community tool, not affiliated with or endorsed by SCS Software.	Outil communautaire non officiel, ni affilié à SCS Software ni approuvé par elle.
+Help:	Aide :
+Opens the guide in your browser (the game goes to the background).	Ouvre le guide dans votre navigateur (le jeu passe en arrière-plan).
+Settings file:	Fichier de paramètres :
+Shows the file in Explorer. Edit it with the game closed, or run `tspe reload sightline` after.	Affiche le fichier dans l'Explorateur. Modifiez-le jeu fermé, ou lancez `tspe reload sightline` ensuite.
+Multimon mode is off. The game saves and closes...	Le mode multimon est désactivé. Le jeu enregistre et se ferme...
+Multimon mode is on. The game saves, closes and opens again...	Le mode multimon est activé. Le jeu enregistre, se ferme et se rouvre...
+Multimon mode is off. The game saves, closes and opens again...	Le mode multimon est désactivé. Le jeu enregistre, se ferme et se rouvre...
+Multimon mode is on: restart the game	Le mode multimon est activé : redémarrez le jeu
+Turn on multimon mode (restarts the game)	Activer le mode multimon (redémarre le jeu)
+The game uses the new mode after a restart.	Le jeu utilise le nouveau mode après un redémarrage.
+Sightline edits the game's custom multi-monitor mode (r_multimon_mode 4).\nThis turns it on and restarts the game: it saves your progress,\ncloses, and Steam opens it again.	Sightline modifie le mode multi-écran personnalisé du jeu (r_multimon_mode 4).\nCeci l'active et redémarre le jeu : il enregistre votre progression,\nse ferme, et Steam le rouvre.
+Undo	Annuler
+Redo	Rétablir
+Revert	Revenir
+Ctrl+Z	Ctrl+Z
+Ctrl+Y or Ctrl+Shift+Z	Ctrl+Y ou Ctrl+Maj+Z
+Back to the saved file	Retour au fichier enregistré
+Back to the saved file: drops the changes not saved yet (Undo brings them back).	Retour au fichier enregistré : abandonne les changements pas encore enregistrés (Annuler les ramène).
+Nothing to revert: the game runs what the file has.	Rien à rétablir : le jeu utilise ce que contient le fichier.
+Saved to multimon_config.sii	Enregistré dans multimon_config.sii
+Write the views to multimon_config.sii (a copy of the old file is kept).	Écrit les vues dans multimon_config.sii (une copie de l'ancien fichier est gardée).
+Nothing to save: the game runs what the file has.	Rien à enregistrer : le jeu utilise ce que contient le fichier.
+Unsaved	Non enregistré
+The game runs your changes; Save writes them to the file.	Le jeu utilise vos changements ; Enregistrer les écrit dans le fichier.
+Changes apply live.	Les changements s'appliquent en direct.
+The game console can't be used on this game version until TSPE is updated.	La console du jeu ne peut pas être utilisée sur cette version du jeu tant que TSPE n'est pas mis à jour.
+Part of the view cone drawn on this monitor.	Partie du cône de vision dessinée sur ce moniteur.
+Part of the view cone drawn on this monitor. Changes the aspect: correct with the FOV overrides.	Partie du cône de vision dessinée sur ce moniteur. Change le format : corrigez avec les champs de vision.
+Draw the cabin interior.	Dessiner l'intérieur de la cabine.
+Draw the world outside the cabin (shadows still include it). Meant for a dashboard-only view.	Dessiner le monde hors de la cabine (les ombres l'incluent toujours). Prévu pour une vue du tableau de bord seul.
+Turning render_exterior OFF crashed the game in testing (ATS 1.62.1.1).\nIt is meant for a dashboard-only view. Save your work first.	DÉSACTIVER render_exterior a fait planter le jeu pendant les tests (ATS 1.62.1.1).\nC'est prévu pour une vue du tableau de bord seul. Enregistrez votre travail d'abord.
+1 view	1 vue
+%zu views	%zu vues
+HUD whole window	HUD fenêtre entière
+HUD center third	HUD tiers central
+HUD %.0f-%.0f %%	HUD %.0f-%.0f %%
+cabin hidden	cabine masquée
+Today, %s	Aujourd'hui, %s
+Yesterday, %s	Hier, %s
+Jan	janv.
+Feb	févr.
+Mar	mars
+Apr	avr.
+May	mai
+Jun	juin
+Jul	juil.
+Aug	août
+Sep	sept.
+Oct	oct.
+Nov	nov.
+Dec	déc.
+%s %s %s, %s	%s %s %s, %s
+%s %s, %s	%s %s, %s
+Language	Langue
+Same as the game (%s)	Comme le jeu (%s)
+Translations made with AI: they may have mistakes.	Traduit avec l'IA : peut contenir des erreurs.
+%s is used by %s	%s est utilisé par %s
+%s types text, so it needs Ctrl or Alt	%s tape du texte, il faut donc Ctrl ou Alt
+%s refused	%s refusé
+{key} is used by {plugin}	{key} est utilisé par {plugin}
+{key} types text, so it needs Ctrl or Alt	{key} tape du texte, il faut donc Ctrl ou Alt
+using %s	utilisation de %s
+choose another hotkey in Settings	choisissez un autre raccourci dans Paramètres

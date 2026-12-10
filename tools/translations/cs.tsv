@@ -1,0 +1,319 @@
+# Česky: English text <tab> translation. See tools/translations.py.
+Command failed (%d): %s	Příkaz selhal (%d): %s
+Could not read the views from the game (is multimon mode on?) - showing the saved file instead	Pohledy ze hry nelze načíst (je zapnutý režim multimon?) - zobrazuje se uložený soubor
+Could not read the game's configuration: %s	Konfiguraci hry nelze načíst: %s
+Cannot read multimon_config.sii: %s	Soubor multimon_config.sii nelze načíst: %s
+The game kept a different HUD position than the file	Hra ponechala jinou polohu HUD než soubor
+Loaded 1 view from the game	Načten 1 pohled ze hry
+Loaded %zu views from the game	Načteno pohledů ze hry: %zu
+settings.ini: hotkey '%s' not understood - using %s	settings.ini: zkratka '%s' nebyla rozpoznána - použije se %s
+Not a valid multimon_config: %s	Neplatný multimon_config: %s
+This layout has no views: the game needs at least one	Toto rozvržení nemá žádné pohledy: hra potřebuje alespoň jeden
+%s failed: could not read the running configuration	%s selhalo: běžící konfiguraci nelze načíst
+%s (%zu more)	%s (a další: %zu)
+Undone	Vráceno zpět
+Redone	Provedeno znovu
+Not a multimon_config file	Nejde o soubor multimon_config
+Could not read the running configuration (multimon save refused)	Běžící konfiguraci nelze načíst (multimon save odmítnut)
+Layout not saved: %s	Rozvržení nebylo uloženo: %s
+Layout '%s' updated with the current views	Rozvržení '%s' aktualizováno aktuálními pohledy
+Layout '%s' saved	Rozvržení '%s' uloženo
+Could not read layout '%s'	Rozvržení '%s' nelze načíst
+Layout '%s' loaded - Save to keep it	Rozvržení '%s' načteno - Uložit pro jeho zachování
+Could not apply %s through the file	%s nelze použít přes soubor
+The game kept %s = %s on '%s' (sent %s)	Hra ponechala %s = %s u '%s' (odesláno: %s)
+Turn %s OFF on '%s'?	VYPNOUT %s u '%s'?
+Turn off anyway	Přesto vypnout
+Cancel	Zrušit
+Panorama: %.0f\xC2\xB0 over %d views is not possible	Panorama: %.0f° na %d pohledy není možné
+Panorama failed, views put back	Panorama selhalo, pohledy obnoveny
+Panorama: %d views x %.1f\xC2\xB0 = %.0f\xC2\xB0%s	Panorama: %d pohledy x %.1f° = %.0f°%s
+, cabin hidden	, kabina skryta
+'%s' resized to %.2f%% x %.2f%% at %.2f%%, %.2f%%	'%s' změněn na %.2f%% x %.2f%% v %.2f%%, %.2f%%
+'%s' moved to %.2f%%, %.2f%%	'%s' přesunut na %.2f%%, %.2f%%
+HUD	HUD
+%s   left %.1f%%  top %.1f%%  width %.1f%%  height %.1f%%	%s   vlevo %.1f%%  nahoře %.1f%%  šířka %.1f%%  výška %.1f%%
+release to apply the new size	pusťte pro použití nové velikosti
+Start from...	Začít z...
+Layouts	Rozvržení
+Backups	Zálohy
+Settings	Nastavení
+POSITION ON SCREEN	POLOHA NA OBRAZOVCE
+Left	Vlevo
+Left edge of the view, from the left of the game window.	Levý okraj pohledu, od levé strany okna hry.
+Top	Nahoře
+Top edge of the view, from the top of the game window.	Horní okraj pohledu, od horní strany okna hry.
+Width	Šířka
+Width of the view, part of the game window's width.	Šířka pohledu, část šířky okna hry.
+Height	Výška
+Height of the view, part of the game window's height.	Výška pohledu, část výšky okna hry.
+DIRECTION	SMĚR
+Turn	Otočení
+Turns the view: positive to the left, negative to the right.	Otočí pohled: kladně doleva, záporně doprava.
+Tilt	Náklon
+Tilts the view up or down.	Nakloní pohled nahoru nebo dolů.
+Roll	Rotace
+Rotates the view around its center.	Otočí pohled kolem jeho středu.
+FIELD OF VIEW	ZORNÉ POLE
+Horizontal	Vodorovné
+Auto (0) = the game's own field of view.\nSet it and the vertical one follows the shape of the view.	Auto (0) = zorné pole hry.\nKdyž ho nastavíte, svislé se přizpůsobí tvaru pohledu.
+Vertical	Svislé
+Auto (0) = it follows the horizontal one and the shape of the view.\nSet it and the horizontal one follows instead.	Auto (0) = přizpůsobí se vodorovnému a tvaru pohledu.\nKdyž ho nastavíte, přizpůsobí se naopak vodorovné.
+CAMERA POSITION	POLOHA KAMERY
+Sideways	Do strany
+Moves this view's camera: - left, + right.	Posune kameru tohoto pohledu: - doleva, + doprava.
+Up / down	Nahoru / dolů
+Moves this view's camera: - down, + up.	Posune kameru tohoto pohledu: - dolů, + nahoru.
+Forward / back	Dopředu / dozadu
+Moves this view's camera: - forward, + back.	Posune kameru tohoto pohledu: - dopředu, + dozadu.
+WHAT IS DRAWN	CO SE VYKRESLUJE
+Cabin interior	Interiér kabiny
+World outside	Vnější svět
+Advanced	Pokročilé
+Turn, in views	Otočení, v pohledech
+Turns the view by whole views: 1 = one view to the side.\nMeasured with the primary view's field of view. Added to Turn.	Otočí pohled o celé pohledy: 1 = jeden pohled do strany.\nMěřeno zorným polem hlavního pohledu. Přičítá se k Otočení.
+Tilt, in views	Náklon, v pohledech
+Tilts the view by whole views, measured with the primary view's field of view. Added to Tilt.	Nakloní pohled o celé pohledy, měřeno zorným polem hlavního pohledu. Přičítá se k Náklonu.
+Crop left	Ořez zleva
+Crop top	Ořez shora
+Crop width	Šířka ořezu
+Crop height	Výška ořezu
+%s\n\nIn multimon_config.sii: %s%s	%s\n\nV multimon_config.sii: %s%s
+\nApplied when you let go: changing it live makes the game stutter.	\nPoužije se po puštění: změna naživo způsobuje trhání hry.
+\nWARNING: turning it off crashed the game in testing.	\nVAROVÁNÍ: vypnutí při testech shodilo hru.
+Auto	Auto
+Back to the saved value: %s	Zpět na uloženou hodnotu: %s
+Back to its first value: %s	Zpět na první hodnotu: %s
+Back to	Zpět na
+New view	Nový pohled
+Name	Název
+Letters, digits and '_' only. 'ui' is reserved by the game.	Pouze písmena, číslice a '_'. 'ui' je vyhrazeno hrou.
+Part of the game window, in percent.	Část okna hry, v procentech.
+Back to the suggestion	Zpět na návrh
+Letters, digits and '_' only ('ui' is reserved).	Pouze písmena, číslice a '_' ('ui' je vyhrazeno).
+Add view	Přidat pohled
+Added view '%s'	Pohled '%s' přidán
+Could not rename '%s': the running layout could not be read	'%s' nelze přejmenovat: běžící rozvržení nelze načíst
+View '%s' renamed to '%s'	Pohled '%s' přejmenován na '%s'
+Rename view	Přejmenovat pohled
+Another view has this name.	Jiný pohled už má tento název.
+Rename	Přejmenovat
+The last view cannot be removed: the game needs at least one	Poslední pohled nelze odebrat: hra potřebuje alespoň jeden
+Removed '%s' - Ctrl+Z brings it back	'%s' odebrán - Ctrl+Z ho vrátí
+Primary view	Hlavní pohled
+Its field of view is the base for 'in views' turns.\nUsually the center one.	Jeho zorné pole je základem otočení 'v pohledech'.\nObvykle ten prostřední.
+Make primary	Nastavit jako hlavní
+'%s' is now the primary view	'%s' je nyní hlavní pohled
+The primary view's field of view is the base for 'in views' turns.\nUsually the center one.	Zorné pole hlavního pohledu je základem otočení 'v pohledech'.\nObvykle ten prostřední.
+Remove view	Odebrat pohled
+The game needs at least one view.	Hra potřebuje alespoň jeden pohled.
+Delete key. Undo (Ctrl+Z) brings it back.	Klávesa Delete. Zpět (Ctrl+Z) ho vrátí.
+No views yet. Add one with + or pick a starting point in 'Start from...'.	Zatím žádné pohledy. Přidejte jeden pomocí + nebo vyberte výchozí bod v 'Začít z...'.
+Add a view	Přidat pohled
+HUD: %s	HUD: %s
+Where the game draws its HUD and menus, across the game window.	Kde hra vykresluje HUD a nabídky, v šířce okna hry.
+QUICK PLACES	RYCHLÉ POLOHY
+The HUD is here now.\n	HUD je teď zde.\n
+Whole window	Celé okno
+whole window	celé okno
+Across the whole game window.	Přes celé okno hry.
+Over the view '%s': from %.1f %% to %.1f %% of the window.	Nad pohledem '%s': od %.1f %% do %.1f %% okna.
+over '%s'	nad '%s'
+Screen %d	Obrazovka %d
+screen %d	obrazovka %d
+Over this screen of the joined display (Settings: Screens side by side).	Nad touto obrazovkou spojeného displeje (Nastavení: Obrazovky vedle sebe).
+Center third	Prostřední třetina
+center third	prostřední třetina
+On three screens: gauges and mirrors stay on the screen in front of you.	Na třech obrazovkách: budíky a zrcátka zůstanou na obrazovce před vámi.
+Now: a place of your own (below)	Nyní: vlastní poloha (níže)
+POSITION	POLOHA
+Left edge of the HUD, from the left of the game window.\n\nIn multimon_config.sii: normalized_ui_x	Levý okraj HUD, od levé strany okna hry.\n\nV multimon_config.sii: normalized_ui_x
+Back to the saved value	Zpět na uloženou hodnotu
+left edge back to the saved value	levý okraj vrácen na uloženou hodnotu
+Width of the HUD. Left + width must stay inside the window.\n\nIn multimon_config.sii: normalized_ui_width	Šířka HUD. Vlevo + šířka musí zůstat uvnitř okna.\n\nV multimon_config.sii: normalized_ui_width
+width back to the saved value	šířka vrácena na uloženou hodnotu
+Type a name first.	Nejprve zadejte název.
+Letters, digits, space, - and _ only (up to 40).	Pouze písmena, číslice, mezera, - a _ (až 40).
+A layout named '%s' exists. Pick another name, or use Update on it.	Rozvržení s názvem '%s' už existuje. Zvolte jiný název nebo u něj použijte Aktualizovat.
+three screens	tři obrazovky
+Save	Uložit
+Layouts you keep and switch between. Load runs one now; Save makes it stick.	Rozvržení, která si uchováváte a mezi kterými přepínáte. Načíst jedno hned spustí; Uložit ho zachová.
+YOUR LAYOUTS	VAŠE ROZVRŽENÍ
+Open folder	Otevřít složku
+Save current layout	Uložit aktuální rozvržení
+Layouts are plain .sii files: copy one into this folder\n(e.g. from a friend) and it shows up here.	Rozvržení jsou obyčejné soubory .sii: zkopírujte jeden do této složky\n(např. od kamaráda) a objeví se zde.
+Load	Načíst
+Reload	Načíst znovu
+Enter saves, Esc cancels	Enter ukládá, Esc ruší
+Keep your first layout	Uložte si první rozvržení
+Save the layout running now and come back to it in one click.	Uložte běžící rozvržení a vraťte se k němu jedním kliknutím.
+Delete '%s'?	Smazat '%s'?
+Replace '%s' with the layout running now?	Nahradit '%s' běžícím rozvržením?
+It goes to the Recycle Bin.	Přesune se do Koše.
+Its old views are lost.	Jeho staré pohledy se ztratí.
+Delete	Smazat
+Replace	Nahradit
+Layout '%s' renamed to '%s'	Rozvržení '%s' přejmenováno na '%s'
+Could not rename '%s': %s	'%s' nelze přejmenovat: %s
+Enter renames, Esc cancels	Enter přejmenuje, Esc ruší
+ACTIVE \xC2\xB7 CHANGED	AKTIVNÍ · ZMĚNĚNO
+ACTIVE	AKTIVNÍ
+This file cannot be read as a multimon_config.sii.	Tento soubor nelze přečíst jako multimon_config.sii.
+Run this layout again (drops the changes made since)	Spustit toto rozvržení znovu (zahodí změny provedené od té doby)
+Run this layout now. Save makes it stick.	Spustit toto rozvržení hned. Uložit ho zachová.
+Update with current layout	Aktualizovat aktuálním rozvržením
+Show in folder	Zobrazit ve složce
+Layout '%s' moved to the Recycle Bin	Rozvržení '%s' přesunuto do Koše
+Could not delete '%s': %s	'%s' nelze smazat: %s
+Original	Originál
+That copy is not a valid multimon_config	Tato kopie není platný multimon_config
+That copy has no views: the game needs at least one	Tato kopie nemá žádné pohledy: hra potřebuje alespoň jeden
+Restore failed: could not write the file	Obnovení selhalo: soubor nelze zapsat
+Copy restored - it is your multimon_config.sii now	Kopie obnovena - nyní je to váš multimon_config.sii
+Every Save keeps a copy of multimon_config.sii as it was before. Restore puts one back.	Každé Uložit uchová kopii multimon_config.sii tak, jak byl předtím. Obnovit jednu vrátí.
+KEEP	UCHOVAT
+Copies to keep	Počet kopií
+One copy per Save; the oldest go first. The original is kept apart and never deleted.	Jedna kopie na každé Uložit; nejstarší odcházejí první. Originál se uchovává zvlášť a nikdy se nemaže.
+Back to the default	Zpět na výchozí
+COPIES	KOPIE
+The copies are plain .sii files. The original is kept apart and never deleted.	Kopie jsou obyčejné soubory .sii. Originál se uchovává zvlášť a nikdy se nemaže.
+Restore	Obnovit
+No copies yet. Sightline keeps one here every time you press Save.	Zatím žádné kopie. Sightline zde jednu uchová pokaždé, když stisknete Uložit.
+Delete the original?	Smazat originál?
+Restore the original?	Obnovit originál?
+Delete the copy of %s?	Smazat kopii z %s?
+Restore the copy of %s?	Obnovit kopii z %s?
+It replaces multimon_config.sii now. Your current file is copied first.	Nyní nahradí multimon_config.sii. Váš aktuální soubor se nejprve zkopíruje.
+Name the new layout: Enter saves, Esc cancels	Pojmenujte nové rozvržení: Enter ukládá, Esc ruší
+Layout '%s' saved from the copy of %s	Rozvržení '%s' uloženo z kopie z %s
+Your file before Sightline \xC2\xB7 	Váš soubor před Sightline ·
+Before a Save \xC2\xB7 	Před Uložit ·
+KEPT	UCHOVÁNO
+Make this copy your multimon_config.sii again	Udělat z této kopie znovu váš multimon_config.sii
+Save as layout	Uložit jako rozvržení
+Copy moved to the Recycle Bin	Kopie přesunuta do Koše
+Could not delete the copy: %s	Kopii nelze smazat: %s
+One view	Jeden pohled
+A single view across the whole game window.	Jeden pohled přes celé okno hry.
+Three screens	Tři obrazovky
+Left, center and right views, from the game's own triple-screen settings.	Levý, prostřední a pravý pohled, z nastavení tří obrazovek samotné hry.
+Three screens with dashboard	Tři obrazovky s palubní deskou
+Three screens plus a fourth view tilted down, with the cabin only.	Tři obrazovky a čtvrtý pohled nakloněný dolů, jen s kabinou.
+Replaces the views running now. Undo brings them back; the file only changes on Save.	Nahradí běžící pohledy. Zpět je vrátí; soubor se změní až při Uložit.
+TEMPLATES	ŠABLONY
+Use	Použít
+'%s' applied (HUD on the whole screen)	'%s' použito (HUD přes celou obrazovku)
+PANORAMA	PANORAMA
+Views side by side, each turned so that together they cover part of the horizon.	Pohledy vedle sebe, každý otočený tak, aby společně pokryly část obzoru.
+Views	Pohledy
+How many views side by side. Each one costs about one more frame of GPU work.	Kolik pohledů vedle sebe. Každý stojí zhruba o jeden snímek práce GPU navíc.
+Total angle	Celkový úhel
+360 with 4 views: all around the truck (street-view style).\n180 with 3 views: three screens around you.	360 se 4 pohledy: kolem celého kamionu (ve stylu street view).\n180 se 3 pohledy: tři obrazovky kolem vás.
+Each view covers	Každý pohled pokrývá
+Camera sideways	Kamera do strany
+Camera up / down	Kamera nahoru / dolů
+Camera forward / back	Kamera dopředu / dozadu
+- left, + right	- doleva, + doprava
+- down, + up (e.g. above the cab)	- dolů, + nahoru (např. nad kabinou)
+- forward, + back	- dopředu, + dozadu
+Hide the cabin	Skrýt kabinu
+No cabin interior in any view, for a camera outside the truck.	Žádný interiér kabiny v žádném pohledu, pro kameru mimo kamion.
+PREVIEW	NÁHLED
+Build panorama	Vytvořit panorama
+A view cannot cover 179\xC2\xB0 or more: add views or lower the angle.	Pohled nemůže pokrýt 179° a více: přidejte pohledy nebo zmenšete úhel.
+On your screens	Na vašich obrazovkách
+From above, the truck facing up	Shora, kamion směřuje nahoru
+Updates as you change the values above. Each wedge is where one view looks.	Aktualizuje se při změně hodnot výše. Každá výseč je směr jednoho pohledu.
+WINDOW	OKNO
+Open / close Sightline	Otevřít / zavřít Sightline
+The key combination that shows and hides this window.\nAvoid keys the game already uses: both would react.	Kombinace kláves, která ukazuje a skrývá toto okno.\nVyhněte se klávesám, které už hra používá: reagovaly by obě.
+Press the new keys... (Esc cancels)	Stiskněte nové klávesy... (Esc ruší)
+Hotkey is now %s	Zkratka je nyní %s
+ON THE GAME SCREEN	NA OBRAZOVCE HRY
+Show the views	Zobrazit pohledy
+Outlines every view on the game screen; the selected one is highlighted.\nDrag the inside of a view to move it, an edge or corner to resize it.\nEdges stick to the window, the screens, the other views and the HUD.\nHold Alt while dragging to place it freely, Ctrl to resize from the center.\nDelete removes the selected view.	Ohraničí každý pohled na obrazovce hry; vybraný je zvýrazněn.\nTáhněte vnitřek pohledu pro přesun, okraj nebo roh pro změnu velikosti.\nOkraje se přichytávají k oknu, obrazovkám, ostatním pohledům a HUD.\nPodržte Alt při tažení pro volné umístění, Ctrl pro změnu velikosti od středu.\nDelete odebere vybraný pohled.
+Show the HUD	Zobrazit HUD
+A yellow bar along the bottom of the game screen marks where the game\ndraws its HUD and menus (set on the HUD page).\nViews still stick to its edges when it is hidden.	Žlutý pruh dole na obrazovce hry ukazuje, kde hra\nvykresluje HUD a nabídky (nastavuje se na stránce HUD).\nPohledy se k jeho okrajům přichytávají, i když je skrytý.
+Screens side by side	Obrazovky vedle sebe
+For AMD Eyefinity / NVIDIA Surround, which join your screens into one big display:\nset how many identical screens you have, so the views snap where each one ends.\nWorks with any aspect ratio (16:9, 21:9). Not exact with bezel compensation on.\nLeave at 1 otherwise: separate screens are found automatically.	Pro AMD Eyefinity / NVIDIA Surround, které spojují obrazovky do jednoho velkého displeje:\nzadejte, kolik máte stejných obrazovek, aby se pohledy přichytávaly tam, kde každá končí.\nFunguje s jakýmkoli poměrem stran (16:9, 21:9). Není přesné se zapnutou kompenzací rámečků.\nJinak nechte 1: oddělené obrazovky se najdou automaticky.
+MULTIMON MODE	REŽIM MULTIMON
+Multimon mode	Režim multimon
+Back to a single screen: turns the game's custom multi-monitor mode off\n(r_multimon_mode 0). The game uses it from its next start: restart it now,\nor just close it. Your views stay in multimon_config.sii: turning the mode\non again brings them back.	Zpět na jednu obrazovku: vypne vlastní režim více monitorů hry\n(r_multimon_mode 0). Hra ho použije od příštího spuštění: restartujte ji teď\nnebo ji jen zavřete. Vaše pohledy zůstanou v multimon_config.sii: opětovné zapnutí režimu\nje vrátí.
+On	Zapnuto
+On from the next start	Zapnuto od příštího spuštění
+Off	Vypnuto
+r_multimon_mode %d in the game's config.cfg	r_multimon_mode %d v config.cfg hry
+Turn off...	Vypnout...
+Changes made in the console	Změny provedené v konzoli
+Typed multimon commands in the game's console with this window closed?\nRead the views again so Sightline shows what the game runs now.	Zadávali jste příkazy multimon v konzoli hry se zavřeným oknem?\nNačtěte pohledy znovu, aby Sightline ukázal, co hra právě používá.
+Read again from the game	Načíst znovu ze hry
+Turn multimon mode off?\nThe game uses one screen from its next start. Your progress\nis saved first, and your views stay in the file.	Vypnout režim multimon?\nHra od příštího spuštění použije jednu obrazovku. Váš postup\nse nejprve uloží a pohledy zůstanou v souboru.
+You have unsaved changes: Save them first, or they are lost.	Máte neuložené změny: nejprve je uložte, jinak se ztratí.
+Turn off and restart	Vypnout a restartovat
+The game closes and Steam opens it again.	Hra se zavře a Steam ji znovu otevře.
+Turn off and close the game	Vypnout a zavřít hru
+ABOUT	O PROGRAMU
+Unofficial community tool, not affiliated with or endorsed by SCS Software.	Neoficiální komunitní nástroj, nespojený se SCS Software ani jí neschválený.
+Help:	Nápověda:
+Opens the guide in your browser (the game goes to the background).	Otevře návod v prohlížeči (hra přejde do pozadí).
+Settings file:	Soubor nastavení:
+Shows the file in Explorer. Edit it with the game closed, or run `tspe reload sightline` after.	Ukáže soubor v Průzkumníku. Upravujte ho při zavřené hře, nebo potom spusťte `tspe reload sightline`.
+Multimon mode is off. The game saves and closes...	Režim multimon je vypnutý. Hra ukládá a zavírá se...
+Multimon mode is on. The game saves, closes and opens again...	Režim multimon je zapnutý. Hra ukládá, zavírá se a znovu se otevře...
+Multimon mode is off. The game saves, closes and opens again...	Režim multimon je vypnutý. Hra ukládá, zavírá se a znovu se otevře...
+Multimon mode is on: restart the game	Režim multimon je zapnutý: restartujte hru
+Turn on multimon mode (restarts the game)	Zapnout režim multimon (restartuje hru)
+The game uses the new mode after a restart.	Hra použije nový režim po restartu.
+Sightline edits the game's custom multi-monitor mode (r_multimon_mode 4).\nThis turns it on and restarts the game: it saves your progress,\ncloses, and Steam opens it again.	Sightline upravuje vlastní režim více monitorů hry (r_multimon_mode 4).\nToto ho zapne a restartuje hru: uloží váš postup,\nzavře se a Steam ji znovu otevře.
+Undo	Zpět
+Redo	Znovu
+Revert	Zahodit změny
+Ctrl+Z	Ctrl+Z
+Ctrl+Y or Ctrl+Shift+Z	Ctrl+Y nebo Ctrl+Shift+Z
+Back to the saved file	Zpět k uloženému souboru
+Back to the saved file: drops the changes not saved yet (Undo brings them back).	Zpět k uloženému souboru: zahodí změny, které ještě nejsou uložené (Zpět je vrátí).
+Nothing to revert: the game runs what the file has.	Není co zahodit: hra používá to, co je v souboru.
+Saved to multimon_config.sii	Uloženo do multimon_config.sii
+Write the views to multimon_config.sii (a copy of the old file is kept).	Zapíše pohledy do multimon_config.sii (kopie starého souboru se uchová).
+Nothing to save: the game runs what the file has.	Není co uložit: hra používá to, co je v souboru.
+Unsaved	Neuloženo
+The game runs your changes; Save writes them to the file.	Hra používá vaše změny; Uložit je zapíše do souboru.
+Changes apply live.	Změny platí okamžitě.
+The game console can't be used on this game version until TSPE is updated.	Konzoli hry nelze v této verzi hry použít, dokud nebude TSPE aktualizováno.
+Part of the view cone drawn on this monitor.	Část zorného kužele vykreslená na tomto monitoru.
+Part of the view cone drawn on this monitor. Changes the aspect: correct with the FOV overrides.	Část zorného kužele vykreslená na tomto monitoru. Mění poměr stran: opravte pomocí zorných polí.
+Draw the cabin interior.	Vykreslovat interiér kabiny.
+Draw the world outside the cabin (shadows still include it). Meant for a dashboard-only view.	Vykreslovat svět mimo kabinu (stíny ho stále zahrnují). Určeno pro pohled jen na palubní desku.
+Turning render_exterior OFF crashed the game in testing (ATS 1.62.1.1).\nIt is meant for a dashboard-only view. Save your work first.	VYPNUTÍ render_exterior při testech shodilo hru (ATS 1.62.1.1).\nJe určeno pro pohled jen na palubní desku. Nejprve uložte svou práci.
+1 view	1 pohled
+%zu views	Pohledy: %zu
+HUD whole window	HUD celé okno
+HUD center third	HUD prostřední třetina
+HUD %.0f-%.0f %%	HUD %.0f-%.0f %%
+cabin hidden	kabina skryta
+Today, %s	Dnes, %s
+Yesterday, %s	Včera, %s
+Jan	led
+Feb	úno
+Mar	bře
+Apr	dub
+May	kvě
+Jun	čvn
+Jul	čvc
+Aug	srp
+Sep	zář
+Oct	říj
+Nov	lis
+Dec	pro
+%s %s %s, %s	%s. %s %s, %s
+%s %s, %s	%s. %s, %s
+Language	Jazyk
+Same as the game (%s)	Jako hra (%s)
+Translations made with AI: they may have mistakes.	Přeloženo pomocí AI: může obsahovat chyby.
+%s is used by %s	%s používá %s
+%s types text, so it needs Ctrl or Alt	%s píše text, proto potřebuje Ctrl nebo Alt
+%s refused	%s odmítnuto
+{key} is used by {plugin}	{key} používá {plugin}
+{key} types text, so it needs Ctrl or Alt	{key} píše text, proto potřebuje Ctrl nebo Alt
+using %s	použije se %s
+choose another hotkey in Settings	zvolte jinou zkratku v Nastavení

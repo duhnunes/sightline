@@ -1,0 +1,33 @@
+// Version resource for sightline.dll: fills the file's Properties -> Details
+// (right-click the DLL in Explorer).
+#include <windows.h>
+#include "version.h"
+
+VS_VERSION_INFO VERSIONINFO
+    FILEVERSION    SIGHTLINE_VERSION_MAJOR, SIGHTLINE_VERSION_MINOR, SIGHTLINE_VERSION_PATCH, 0
+    PRODUCTVERSION SIGHTLINE_VERSION_MAJOR, SIGHTLINE_VERSION_MINOR, SIGHTLINE_VERSION_PATCH, 0
+    FILEFLAGSMASK  VS_FFI_FILEFLAGSMASK
+    FILEFLAGS      0
+    FILEOS         VOS_NT_WINDOWS32
+    FILETYPE       VFT_DLL
+    FILESUBTYPE    VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0" // US English, Unicode
+        BEGIN
+            VALUE "CompanyName",     "duhnunes"
+            VALUE "ProductName",     "Sightline"
+            VALUE "FileDescription", "Sightline - in-game multi-monitor editor for American Truck Simulator and Euro Truck Simulator 2 (a TSPE mod)"
+            VALUE "FileVersion",     SIGHTLINE_VERSION
+            VALUE "ProductVersion",  SIGHTLINE_VERSION
+            VALUE "LegalCopyright",  "Copyright (C) 2026 duhnunes. MIT License."
+            VALUE "LegalTrademarks", "Unofficial community project. Not affiliated with or endorsed by SCS Software. American Truck Simulator and Euro Truck Simulator 2 are trademarks of SCS Software."
+            VALUE "Comments",        "Needs TSPE. Get Sightline from https://docs.duhnunes.dev/sightline"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 0x04B0
+    END
+END

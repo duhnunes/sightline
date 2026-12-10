@@ -1,0 +1,90 @@
+---
+title: Hotkey and settings
+description: Change the shortcut that opens Sightline and the preferences it remembers.
+order: 7
+---
+
+## Change the hotkey
+
+On the **Settings** page, click the field next to **Open / close Sightline**, which shows the current shortcut, and press the new combination. It works immediately and is remembered. To cancel, press :kbd[Esc] or click the field again or anywhere else.
+
+The default is :kbd[Ctrl + Shift + M].
+
+Some combinations are refused, and the field says why under it:
+
+- **Used by another plugin:** another TSPE plugin already has that combination. Pick another one.
+- **Types text:** letters, digits, punctuation, the numpad, :kbd[Space], :kbd[Enter], :kbd[Tab], :kbd[Backspace], :kbd[Delete], the arrows, :kbd[Home] and :kbd[End] are used for typing, so they need :kbd[Ctrl] or :kbd[Alt] with them. :kbd[Shift] alone is not enough.
+
+
+## Language
+
+Sightline speaks English, Czech, German, Spanish, French, Italian, Polish, Brazilian Portuguese, Russian and Turkish.
+
+By default it follows the game: it uses the language of your player profile. The game records that language once you enter your career, so on the title screen Sightline may still show the language of the profile you played last. Languages Sightline does not have yet show in English.
+
+To pick one yourself, click the language name in the window's title bar, next to **×**, and choose it from the list. Your choice is remembered. **Same as the game** goes back to following the game.
+
+> [!NOTE] Translated with AI
+> The translations were made with AI and have not been reviewed by native speakers yet, so some wording may be odd. If you find a mistake, tell us in the [forum thread](https://forum.scssoft.com/viewtopic.php?t=355101) or [open an issue on GitHub](https://github.com/duhnunes/sightline/issues).
+
+## Back to one screen
+
+To play on a single screen again, for example away from your monitors, open the **Settings** page. **Multimon mode** shows **On**; click **Turn off...** next to it. Then choose:
+
+- **Turn off and restart:** the game saves your progress, closes, and Steam starts it again on one screen.
+- **Turn off and close the game:** the game saves your progress and closes. It starts on one screen the next time you open it.
+
+Your views stay in `multimon_config.sii`. When you want them back, open Sightline and click **Turn on multimon mode**: the layout returns exactly as you last saved it.
+
+> [!WARNING] Save first
+> Changes you have not saved are lost when the game closes. If the window shows **● Unsaved**, press **Save** before turning the mode off.
+
+## Other settings
+
+| Setting | Page | Meaning |
+| :--- | :--- | :--- |
+| **Show the views** | Settings | Outline the views on the game screen. When off, views cannot be dragged on the screen |
+| **Show the HUD** | Settings | Show the yellow bar that marks the HUD. Views still stick to its edges when it is hidden |
+| **Screens side by side** | Settings | Physical screens in an Eyefinity or Surround group (1 to 6) |
+| **Copies to keep** | Backups | How many copies of your file to keep, one per Save (1 to 100) |
+
+If you type `multimon` commands in the game's console while the Sightline window is closed, click **Read again from the game**, under **Multimon mode** on the **Settings** page, so Sightline shows what the game runs now.
+
+At the bottom of the **Settings** page, **About** shows the version, a link to this guide and a link that shows `settings.ini` in Explorer.
+
+## settings.ini
+
+Sightline remembers its preferences in `Documents\<game>\.tspe\sightline\settings.ini`. You never need to open it, but you can edit it by hand (the link at the bottom of the **Settings** page shows it in Explorer). It starts with notes that explain every line and list every language code. Sightline writes those notes again when they are out of date, so notes of your own in the file are not kept.
+
+```ini title="settings.ini"
+hotkey=Ctrl+Shift+M
+language=auto
+max_backups=7
+screens_across=1
+show_hud=1
+show_views=1
+```
+
+| Line | Meaning |
+| :--- | :--- |
+| `hotkey` | The shortcut that opens and closes the window |
+| `language` | `auto` follows the game; or a language code: `en`, `cs`, `de`, `es`, `fr`, `it`, `pl`, `pt_br`, `ru`, `tr` |
+| `max_backups` | Copies of `multimon_config.sii` to keep (1 to 100, default 7) |
+| `screens_across` | Physical screens side by side, for Eyefinity or Surround (1 to 6) |
+| `show_hud` | Show the yellow bar that marks the HUD (`1` on, `0` off) |
+| `show_views` | Outline the views on the screen (`1` on, `0` off) |
+
+### Keys you can use
+
+Up to three modifiers, :kbd[Ctrl], :kbd[Shift] and :kbd[Alt], followed by one key:
+
+- letters `A` to `Z` and digits `0` to `9`
+- `F1` to `F24`
+- `Insert`, `Delete`, `Home`, `End`, `PageUp`, `PageDown`, `Pause`, `ScrollLock`
+- `Space`, `Enter`, `Tab`, `Backspace`, `Left`, `Right`, `Up`, `Down`
+- `Numpad0` to `Numpad9`
+- any other key by its Windows key code, such as `Key186`. The field writes these for you.
+
+Examples: `Ctrl+Shift+M`, `Alt+F10`, `Ctrl+Numpad5`. Upper or lower case and spaces do not matter. Keys that type text need `Ctrl` or `Alt`, as in the field.
+
+Edit the file with the game closed, or type `tspe reload sightline` in the game console after saving it. If a hotkey cannot be read, or is refused, Sightline uses the default and says why in the window, but keeps what you wrote so you can fix it.

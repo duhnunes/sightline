@@ -1,0 +1,319 @@
+# Русский: English text <tab> translation. See tools/translations.py.
+Command failed (%d): %s	Команда не выполнена (%d): %s
+Could not read the views from the game (is multimon mode on?) - showing the saved file instead	Не удалось прочитать виды из игры (включён ли режим multimon?) - показан сохранённый файл
+Could not read the game's configuration: %s	Не удалось прочитать конфигурацию игры: %s
+Cannot read multimon_config.sii: %s	Не удаётся прочитать multimon_config.sii: %s
+The game kept a different HUD position than the file	Игра оставила другое положение HUD, чем в файле
+Loaded 1 view from the game	Загружен 1 вид из игры
+Loaded %zu views from the game	Загружено видов из игры: %zu
+settings.ini: hotkey '%s' not understood - using %s	settings.ini: сочетание '%s' не распознано - используется %s
+Not a valid multimon_config: %s	Недопустимый multimon_config: %s
+This layout has no views: the game needs at least one	В этой раскладке нет видов: игре нужен хотя бы один
+%s failed: could not read the running configuration	%s: ошибка, не удалось прочитать текущую конфигурацию
+%s (%zu more)	%s (ещё %zu)
+Undone	Отменено
+Redone	Повторено
+Not a multimon_config file	Это не файл multimon_config
+Could not read the running configuration (multimon save refused)	Не удалось прочитать текущую конфигурацию (multimon save отклонён)
+Layout not saved: %s	Раскладка не сохранена: %s
+Layout '%s' updated with the current views	Раскладка '%s' обновлена текущими видами
+Layout '%s' saved	Раскладка '%s' сохранена
+Could not read layout '%s'	Не удалось прочитать раскладку '%s'
+Layout '%s' loaded - Save to keep it	Раскладка '%s' загружена - Сохранить, чтобы оставить
+Could not apply %s through the file	Не удалось применить %s через файл
+The game kept %s = %s on '%s' (sent %s)	Игра оставила %s = %s для '%s' (отправлено: %s)
+Turn %s OFF on '%s'?	ВЫКЛЮЧИТЬ %s для '%s'?
+Turn off anyway	Всё равно выключить
+Cancel	Отмена
+Panorama: %.0f\xC2\xB0 over %d views is not possible	Панорама: %.0f° на %d вида невозможна
+Panorama failed, views put back	Панорама не удалась, виды восстановлены
+Panorama: %d views x %.1f\xC2\xB0 = %.0f\xC2\xB0%s	Панорама: %d вида x %.1f° = %.0f°%s
+, cabin hidden	, кабина скрыта
+'%s' resized to %.2f%% x %.2f%% at %.2f%%, %.2f%%	'%s': размер %.2f%% x %.2f%% в %.2f%%, %.2f%%
+'%s' moved to %.2f%%, %.2f%%	'%s' перемещён в %.2f%%, %.2f%%
+HUD	HUD
+%s   left %.1f%%  top %.1f%%  width %.1f%%  height %.1f%%	%s   слева %.1f%%  сверху %.1f%%  ширина %.1f%%  высота %.1f%%
+release to apply the new size	отпустите, чтобы применить новый размер
+Start from...	Начать с...
+Layouts	Раскладки
+Backups	Копии
+Settings	Настройки
+POSITION ON SCREEN	ПОЛОЖЕНИЕ НА ЭКРАНЕ
+Left	Слева
+Left edge of the view, from the left of the game window.	Левый край вида, от левого края окна игры.
+Top	Сверху
+Top edge of the view, from the top of the game window.	Верхний край вида, от верхнего края окна игры.
+Width	Ширина
+Width of the view, part of the game window's width.	Ширина вида, доля ширины окна игры.
+Height	Высота
+Height of the view, part of the game window's height.	Высота вида, доля высоты окна игры.
+DIRECTION	НАПРАВЛЕНИЕ
+Turn	Поворот
+Turns the view: positive to the left, negative to the right.	Поворачивает вид: плюс влево, минус вправо.
+Tilt	Наклон
+Tilts the view up or down.	Наклоняет вид вверх или вниз.
+Roll	Крен
+Rotates the view around its center.	Вращает вид вокруг его центра.
+FIELD OF VIEW	ПОЛЕ ЗРЕНИЯ
+Horizontal	По горизонтали
+Auto (0) = the game's own field of view.\nSet it and the vertical one follows the shape of the view.	Авто (0) = поле зрения самой игры.\nЕсли задать его, вертикальное подстроится под форму вида.
+Vertical	По вертикали
+Auto (0) = it follows the horizontal one and the shape of the view.\nSet it and the horizontal one follows instead.	Авто (0) = подстраивается под горизонтальное и форму вида.\nЕсли задать его, подстроится горизонтальное.
+CAMERA POSITION	ПОЛОЖЕНИЕ КАМЕРЫ
+Sideways	Вбок
+Moves this view's camera: - left, + right.	Сдвигает камеру этого вида: - влево, + вправо.
+Up / down	Вверх / вниз
+Moves this view's camera: - down, + up.	Сдвигает камеру этого вида: - вниз, + вверх.
+Forward / back	Вперёд / назад
+Moves this view's camera: - forward, + back.	Сдвигает камеру этого вида: - вперёд, + назад.
+WHAT IS DRAWN	ЧТО РИСУЕТСЯ
+Cabin interior	Интерьер кабины
+World outside	Мир снаружи
+Advanced	Дополнительно
+Turn, in views	Поворот, в видах
+Turns the view by whole views: 1 = one view to the side.\nMeasured with the primary view's field of view. Added to Turn.	Поворачивает вид на целые виды: 1 = один вид в сторону.\nИзмеряется полем зрения главного вида. Прибавляется к Повороту.
+Tilt, in views	Наклон, в видах
+Tilts the view by whole views, measured with the primary view's field of view. Added to Tilt.	Наклоняет вид на целые виды, по полю зрения главного вида. Прибавляется к Наклону.
+Crop left	Обрезка слева
+Crop top	Обрезка сверху
+Crop width	Ширина обрезки
+Crop height	Высота обрезки
+%s\n\nIn multimon_config.sii: %s%s	%s\n\nВ multimon_config.sii: %s%s
+\nApplied when you let go: changing it live makes the game stutter.	\nПрименяется при отпускании: изменение вживую вызывает подтормаживания игры.
+\nWARNING: turning it off crashed the game in testing.	\nВНИМАНИЕ: выключение этого роняло игру при тестах.
+Auto	Авто
+Back to the saved value: %s	Вернуть сохранённое значение: %s
+Back to its first value: %s	Вернуть первое значение: %s
+Back to	Вернуть
+New view	Новый вид
+Name	Имя
+Letters, digits and '_' only. 'ui' is reserved by the game.	Только буквы, цифры и '_'. 'ui' зарезервировано игрой.
+Part of the game window, in percent.	Часть окна игры, в процентах.
+Back to the suggestion	Вернуть предложенное
+Letters, digits and '_' only ('ui' is reserved).	Только буквы, цифры и '_' ('ui' зарезервировано).
+Add view	Добавить вид
+Added view '%s'	Вид '%s' добавлен
+Could not rename '%s': the running layout could not be read	Не удалось переименовать '%s': текущую раскладку не удалось прочитать
+View '%s' renamed to '%s'	Вид '%s' переименован в '%s'
+Rename view	Переименовать вид
+Another view has this name.	Другой вид уже носит это имя.
+Rename	Переименовать
+The last view cannot be removed: the game needs at least one	Последний вид нельзя удалить: игре нужен хотя бы один
+Removed '%s' - Ctrl+Z brings it back	'%s' удалён - Ctrl+Z вернёт его
+Primary view	Главный вид
+Its field of view is the base for 'in views' turns.\nUsually the center one.	Его поле зрения - основа поворотов 'в видах'.\nОбычно центральный.
+Make primary	Сделать главным
+'%s' is now the primary view	'%s' теперь главный вид
+The primary view's field of view is the base for 'in views' turns.\nUsually the center one.	Поле зрения главного вида - основа поворотов 'в видах'.\nОбычно центральный.
+Remove view	Удалить вид
+The game needs at least one view.	Игре нужен хотя бы один вид.
+Delete key. Undo (Ctrl+Z) brings it back.	Клавиша Delete. Отменить (Ctrl+Z) вернёт его.
+No views yet. Add one with + or pick a starting point in 'Start from...'.	Видов пока нет. Добавьте вид кнопкой + или выберите отправную точку в 'Начать с...'.
+Add a view	Добавить вид
+HUD: %s	HUD: %s
+Where the game draws its HUD and menus, across the game window.	Где игра рисует HUD и меню, по ширине окна игры.
+QUICK PLACES	БЫСТРЫЕ ПОЛОЖЕНИЯ
+The HUD is here now.\n	HUD сейчас здесь.\n
+Whole window	Всё окно
+whole window	всё окно
+Across the whole game window.	По всей ширине окна игры.
+Over the view '%s': from %.1f %% to %.1f %% of the window.	Над видом '%s': от %.1f %% до %.1f %% окна.
+over '%s'	над '%s'
+Screen %d	Экран %d
+screen %d	экран %d
+Over this screen of the joined display (Settings: Screens side by side).	Над этим экраном объединённого дисплея (Настройки: Экраны рядом).
+Center third	Средняя треть
+center third	средняя треть
+On three screens: gauges and mirrors stay on the screen in front of you.	На трёх экранах: приборы и зеркала остаются на экране перед вами.
+Now: a place of your own (below)	Сейчас: своё положение (ниже)
+POSITION	ПОЛОЖЕНИЕ
+Left edge of the HUD, from the left of the game window.\n\nIn multimon_config.sii: normalized_ui_x	Левый край HUD, от левого края окна игры.\n\nВ multimon_config.sii: normalized_ui_x
+Back to the saved value	Вернуть сохранённое значение
+left edge back to the saved value	левый край возвращён к сохранённому значению
+Width of the HUD. Left + width must stay inside the window.\n\nIn multimon_config.sii: normalized_ui_width	Ширина HUD. Слева + ширина должны оставаться внутри окна.\n\nВ multimon_config.sii: normalized_ui_width
+width back to the saved value	ширина возвращена к сохранённому значению
+Type a name first.	Сначала введите имя.
+Letters, digits, space, - and _ only (up to 40).	Только буквы, цифры, пробел, - и _ (до 40).
+A layout named '%s' exists. Pick another name, or use Update on it.	Раскладка с именем '%s' уже есть. Выберите другое имя или используйте для неё Обновить.
+three screens	три экрана
+Save	Сохранить
+Layouts you keep and switch between. Load runs one now; Save makes it stick.	Раскладки, которые вы храните и между которыми переключаетесь. Загрузить включает одну сейчас; Сохранить закрепляет её.
+YOUR LAYOUTS	ВАШИ РАСКЛАДКИ
+Open folder	Открыть папку
+Save current layout	Сохранить текущую раскладку
+Layouts are plain .sii files: copy one into this folder\n(e.g. from a friend) and it shows up here.	Раскладки - это обычные файлы .sii: скопируйте один в эту папку\n(например, от друга), и он появится здесь.
+Load	Загрузить
+Reload	Перезагрузить
+Enter saves, Esc cancels	Enter сохраняет, Esc отменяет
+Keep your first layout	Сохраните свою первую раскладку
+Save the layout running now and come back to it in one click.	Сохраните текущую раскладку и возвращайтесь к ней одним щелчком.
+Delete '%s'?	Удалить '%s'?
+Replace '%s' with the layout running now?	Заменить '%s' текущей раскладкой?
+It goes to the Recycle Bin.	Он отправится в Корзину.
+Its old views are lost.	Её старые виды будут потеряны.
+Delete	Удалить
+Replace	Заменить
+Layout '%s' renamed to '%s'	Раскладка '%s' переименована в '%s'
+Could not rename '%s': %s	Не удалось переименовать '%s': %s
+Enter renames, Esc cancels	Enter переименовывает, Esc отменяет
+ACTIVE \xC2\xB7 CHANGED	АКТИВЕН · ИЗМЕНЁН
+ACTIVE	АКТИВЕН
+This file cannot be read as a multimon_config.sii.	Этот файл нельзя прочитать как multimon_config.sii.
+Run this layout again (drops the changes made since)	Включить эту раскладку снова (сбрасывает изменения, сделанные с тех пор)
+Run this layout now. Save makes it stick.	Включить эту раскладку сейчас. Сохранить закрепляет её.
+Update with current layout	Обновить текущей раскладкой
+Show in folder	Показать в папке
+Layout '%s' moved to the Recycle Bin	Раскладка '%s' перемещена в Корзину
+Could not delete '%s': %s	Не удалось удалить '%s': %s
+Original	Оригинал
+That copy is not a valid multimon_config	Эта копия - не допустимый multimon_config
+That copy has no views: the game needs at least one	В этой копии нет видов: игре нужен хотя бы один
+Restore failed: could not write the file	Восстановление не удалось: не удалось записать файл
+Copy restored - it is your multimon_config.sii now	Копия восстановлена - теперь это ваш multimon_config.sii
+Every Save keeps a copy of multimon_config.sii as it was before. Restore puts one back.	Каждое Сохранить хранит копию multimon_config.sii в прежнем виде. Восстановить возвращает одну из них.
+KEEP	ХРАНИТЬ
+Copies to keep	Сколько копий хранить
+One copy per Save; the oldest go first. The original is kept apart and never deleted.	Одна копия на каждое Сохранить; самые старые уходят первыми. Оригинал хранится отдельно и никогда не удаляется.
+Back to the default	Вернуть по умолчанию
+COPIES	КОПИИ
+The copies are plain .sii files. The original is kept apart and never deleted.	Копии - это обычные файлы .sii. Оригинал хранится отдельно и никогда не удаляется.
+Restore	Восстановить
+No copies yet. Sightline keeps one here every time you press Save.	Копий пока нет. Sightline сохраняет одну здесь каждый раз, когда вы нажимаете Сохранить.
+Delete the original?	Удалить оригинал?
+Restore the original?	Восстановить оригинал?
+Delete the copy of %s?	Удалить копию от %s?
+Restore the copy of %s?	Восстановить копию от %s?
+It replaces multimon_config.sii now. Your current file is copied first.	Она сейчас заменит multimon_config.sii. Ваш текущий файл сначала будет скопирован.
+Name the new layout: Enter saves, Esc cancels	Назовите новую раскладку: Enter сохраняет, Esc отменяет
+Layout '%s' saved from the copy of %s	Раскладка '%s' сохранена из копии от %s
+Your file before Sightline \xC2\xB7 	Ваш файл до Sightline ·
+Before a Save \xC2\xB7 	Перед Сохранить ·
+KEPT	ХРАНИТСЯ
+Make this copy your multimon_config.sii again	Снова сделать эту копию вашим multimon_config.sii
+Save as layout	Сохранить как раскладку
+Copy moved to the Recycle Bin	Копия перемещена в Корзину
+Could not delete the copy: %s	Не удалось удалить копию: %s
+One view	Один вид
+A single view across the whole game window.	Один вид на всё окно игры.
+Three screens	Три экрана
+Left, center and right views, from the game's own triple-screen settings.	Левый, центральный и правый виды из настроек трёх экранов самой игры.
+Three screens with dashboard	Три экрана с приборной панелью
+Three screens plus a fourth view tilted down, with the cabin only.	Три экрана плюс четвёртый вид, наклонённый вниз, только с кабиной.
+Replaces the views running now. Undo brings them back; the file only changes on Save.	Заменяет текущие виды. Отменить вернёт их; файл меняется только при Сохранить.
+TEMPLATES	ШАБЛОНЫ
+Use	Применить
+'%s' applied (HUD on the whole screen)	'%s' применён (HUD на весь экран)
+PANORAMA	ПАНОРАМА
+Views side by side, each turned so that together they cover part of the horizon.	Виды рядом, каждый повёрнут так, чтобы вместе они охватывали часть горизонта.
+Views	Виды
+How many views side by side. Each one costs about one more frame of GPU work.	Сколько видов рядом. Каждый стоит примерно ещё одного кадра работы GPU.
+Total angle	Общий угол
+360 with 4 views: all around the truck (street-view style).\n180 with 3 views: three screens around you.	360 с 4 видами: вокруг всего грузовика (в стиле street view).\n180 с 3 видами: три экрана вокруг вас.
+Each view covers	Каждый вид охватывает
+Camera sideways	Камера вбок
+Camera up / down	Камера вверх / вниз
+Camera forward / back	Камера вперёд / назад
+- left, + right	- влево, + вправо
+- down, + up (e.g. above the cab)	- вниз, + вверх (например, над кабиной)
+- forward, + back	- вперёд, + назад
+Hide the cabin	Скрыть кабину
+No cabin interior in any view, for a camera outside the truck.	Без интерьера кабины ни в одном виде, для камеры снаружи грузовика.
+PREVIEW	ПРЕДПРОСМОТР
+Build panorama	Создать панораму
+A view cannot cover 179\xC2\xB0 or more: add views or lower the angle.	Вид не может охватывать 179° и больше: добавьте виды или уменьшите угол.
+On your screens	На ваших экранах
+From above, the truck facing up	Сверху, грузовик смотрит вверх
+Updates as you change the values above. Each wedge is where one view looks.	Обновляется при изменении значений выше. Каждый сектор - направление одного вида.
+WINDOW	ОКНО
+Open / close Sightline	Открыть / закрыть Sightline
+The key combination that shows and hides this window.\nAvoid keys the game already uses: both would react.	Сочетание клавиш, которое показывает и скрывает это окно.\nИзбегайте клавиш, которые уже использует игра: среагируют оба.
+Press the new keys... (Esc cancels)	Нажмите новые клавиши... (Esc отменяет)
+Hotkey is now %s	Теперь сочетание %s
+ON THE GAME SCREEN	НА ЭКРАНЕ ИГРЫ
+Show the views	Показывать виды
+Outlines every view on the game screen; the selected one is highlighted.\nDrag the inside of a view to move it, an edge or corner to resize it.\nEdges stick to the window, the screens, the other views and the HUD.\nHold Alt while dragging to place it freely, Ctrl to resize from the center.\nDelete removes the selected view.	Обводит каждый вид на экране игры; выбранный подсвечивается.\nПеретащите внутреннюю часть вида, чтобы переместить его, край или угол, чтобы изменить размер.\nКрая прилипают к окну, экранам, другим видам и HUD.\nДержите Alt при перетаскивании для свободного размещения, Ctrl для изменения размера от центра.\nDelete удаляет выбранный вид.
+Show the HUD	Показывать HUD
+A yellow bar along the bottom of the game screen marks where the game\ndraws its HUD and menus (set on the HUD page).\nViews still stick to its edges when it is hidden.	Жёлтая полоса внизу экрана игры показывает, где игра\nрисует HUD и меню (задаётся на странице HUD).\nВиды прилипают к её краям, даже когда она скрыта.
+Screens side by side	Экраны рядом
+For AMD Eyefinity / NVIDIA Surround, which join your screens into one big display:\nset how many identical screens you have, so the views snap where each one ends.\nWorks with any aspect ratio (16:9, 21:9). Not exact with bezel compensation on.\nLeave at 1 otherwise: separate screens are found automatically.	Для AMD Eyefinity / NVIDIA Surround, которые объединяют экраны в один большой дисплей:\nукажите, сколько у вас одинаковых экранов, чтобы виды прилипали там, где каждый заканчивается.\nРаботает с любым соотношением сторон (16:9, 21:9). Неточно при включённой компенсации рамок.\nИначе оставьте 1: отдельные экраны находятся автоматически.
+MULTIMON MODE	РЕЖИМ MULTIMON
+Multimon mode	Режим multimon
+Back to a single screen: turns the game's custom multi-monitor mode off\n(r_multimon_mode 0). The game uses it from its next start: restart it now,\nor just close it. Your views stay in multimon_config.sii: turning the mode\non again brings them back.	Возврат к одному экрану: выключает собственный многомониторный режим игры\n(r_multimon_mode 0). Игра использует его со следующего запуска: перезапустите её сейчас\nили просто закройте. Ваши виды остаются в multimon_config.sii: повторное включение режима\nвернёт их.
+On	Включён
+On from the next start	Включится при следующем запуске
+Off	Выключен
+r_multimon_mode %d in the game's config.cfg	r_multimon_mode %d в config.cfg игры
+Turn off...	Выключить...
+Changes made in the console	Изменения в консоли
+Typed multimon commands in the game's console with this window closed?\nRead the views again so Sightline shows what the game runs now.	Вводили команды multimon в консоли игры, когда это окно было закрыто?\nПрочитайте виды заново, чтобы Sightline показал, что игра использует сейчас.
+Read again from the game	Прочитать заново из игры
+Turn multimon mode off?\nThe game uses one screen from its next start. Your progress\nis saved first, and your views stay in the file.	Выключить режим multimon?\nСо следующего запуска игра использует один экран. Ваш прогресс\nсначала сохраняется, а виды остаются в файле.
+You have unsaved changes: Save them first, or they are lost.	Есть несохранённые изменения: сначала сохраните их, иначе они пропадут.
+Turn off and restart	Выключить и перезапустить
+The game closes and Steam opens it again.	Игра закроется, и Steam откроет её снова.
+Turn off and close the game	Выключить и закрыть игру
+ABOUT	О ПРОГРАММЕ
+Unofficial community tool, not affiliated with or endorsed by SCS Software.	Неофициальный инструмент сообщества, не связан с SCS Software и не одобрен ею.
+Help:	Справка:
+Opens the guide in your browser (the game goes to the background).	Открывает руководство в браузере (игра уходит в фон).
+Settings file:	Файл настроек:
+Shows the file in Explorer. Edit it with the game closed, or run `tspe reload sightline` after.	Показывает файл в Проводнике. Редактируйте его при закрытой игре или потом выполните `tspe reload sightline`.
+Multimon mode is off. The game saves and closes...	Режим multimon выключен. Игра сохраняется и закрывается...
+Multimon mode is on. The game saves, closes and opens again...	Режим multimon включён. Игра сохраняется, закрывается и открывается снова...
+Multimon mode is off. The game saves, closes and opens again...	Режим multimon выключен. Игра сохраняется, закрывается и открывается снова...
+Multimon mode is on: restart the game	Режим multimon включён: перезапустите игру
+Turn on multimon mode (restarts the game)	Включить режим multimon (перезапускает игру)
+The game uses the new mode after a restart.	Игра использует новый режим после перезапуска.
+Sightline edits the game's custom multi-monitor mode (r_multimon_mode 4).\nThis turns it on and restarts the game: it saves your progress,\ncloses, and Steam opens it again.	Sightline редактирует собственный многомониторный режим игры (r_multimon_mode 4).\nЭто включает его и перезапускает игру: она сохраняет прогресс,\nзакрывается, и Steam открывает её снова.
+Undo	Отменить
+Redo	Повторить
+Revert	Сбросить
+Ctrl+Z	Ctrl+Z
+Ctrl+Y or Ctrl+Shift+Z	Ctrl+Y или Ctrl+Shift+Z
+Back to the saved file	Возврат к сохранённому файлу
+Back to the saved file: drops the changes not saved yet (Undo brings them back).	Возврат к сохранённому файлу: сбрасывает ещё не сохранённые изменения (Отменить вернёт их).
+Nothing to revert: the game runs what the file has.	Нечего сбрасывать: игра использует то, что в файле.
+Saved to multimon_config.sii	Сохранено в multimon_config.sii
+Write the views to multimon_config.sii (a copy of the old file is kept).	Записывает виды в multimon_config.sii (копия старого файла сохраняется).
+Nothing to save: the game runs what the file has.	Нечего сохранять: игра использует то, что в файле.
+Unsaved	Не сохранено
+The game runs your changes; Save writes them to the file.	Игра использует ваши изменения; Сохранить записывает их в файл.
+Changes apply live.	Изменения применяются сразу.
+The game console can't be used on this game version until TSPE is updated.	Консоль игры нельзя использовать в этой версии игры, пока TSPE не обновлён.
+Part of the view cone drawn on this monitor.	Часть конуса обзора, рисуемая на этом мониторе.
+Part of the view cone drawn on this monitor. Changes the aspect: correct with the FOV overrides.	Часть конуса обзора, рисуемая на этом мониторе. Меняет пропорции: исправьте полями зрения.
+Draw the cabin interior.	Рисовать интерьер кабины.
+Draw the world outside the cabin (shadows still include it). Meant for a dashboard-only view.	Рисовать мир снаружи кабины (тени всё равно его учитывают). Для вида только на приборную панель.
+Turning render_exterior OFF crashed the game in testing (ATS 1.62.1.1).\nIt is meant for a dashboard-only view. Save your work first.	ВЫКЛЮЧЕНИЕ render_exterior роняло игру при тестах (ATS 1.62.1.1).\nЭто для вида только на приборную панель. Сначала сохраните работу.
+1 view	1 вид
+%zu views	Видов: %zu
+HUD whole window	HUD всё окно
+HUD center third	HUD средняя треть
+HUD %.0f-%.0f %%	HUD %.0f-%.0f %%
+cabin hidden	кабина скрыта
+Today, %s	Сегодня, %s
+Yesterday, %s	Вчера, %s
+Jan	янв
+Feb	фев
+Mar	мар
+Apr	апр
+May	мая
+Jun	июн
+Jul	июл
+Aug	авг
+Sep	сен
+Oct	окт
+Nov	ноя
+Dec	дек
+%s %s %s, %s	%s %s %s, %s
+%s %s, %s	%s %s, %s
+Language	Язык
+Same as the game (%s)	Как в игре (%s)
+Translations made with AI: they may have mistakes.	Переведено с помощью ИИ: возможны ошибки.
+%s is used by %s	%s занято модом %s
+%s types text, so it needs Ctrl or Alt	%s вводит текст, поэтому нужен Ctrl или Alt
+%s refused	%s отклонено
+{key} is used by {plugin}	{key} занято модом {plugin}
+{key} types text, so it needs Ctrl or Alt	{key} вводит текст, поэтому нужен Ctrl или Alt
+using %s	используется %s
+choose another hotkey in Settings	выберите другое сочетание в Настройках

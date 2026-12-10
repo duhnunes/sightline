@@ -1,0 +1,20 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "installCommand": "pnpm install --frozen-lockfile",
+  "buildCommand": "pnpm build",
+  "outputDirectory": ".rdx/.next",
+  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- ./",
+  "redirects": [
+    {
+      "source": "/sightline/download",
+      "destination": "https://github.com/duhnunes/sightline/releases/latest/download/Sightline.zip",
+      "permanent": false
+    },
+    {
+      "source": "/:path((?!sightline(?:/|$)).*)",
+      "destination": "https://docs.duhnunes.dev/sightline/:path",
+      "permanent": true
+    }
+  ]
+}

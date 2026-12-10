@@ -1,0 +1,85 @@
+---
+title: Installation
+description: Requirements, installing TSPE and the plugin, and turning on custom multi-monitor mode.
+order: 2
+---
+
+## Requirements
+
+- **American Truck Simulator** or **Euro Truck Simulator 2**, 64-bit, on Windows.
+- The **DirectX 11** renderer, which is the game's default. Sightline does not work with DirectX 12 or OpenGL.
+- **[TSPE](https://tspe.duhnunes.dev)** 1.0 or newer (Truck Simulator Plugin Extender). Sightline is a TSPE plugin: TSPE loads it into the game, and it does not run without it.
+
+> [!NOTE]
+> Sightline 1.0 is tested on ATS 1.62.2.2 and ETS2 1.62.3.3.
+
+## Install
+
+::::steps
+
+### Close the game
+
+TSPE loads its plugins when the game starts.
+
+### Install TSPE
+
+If TSPE is not in the game yet, install it first by following [its installation guide](https://tspe.duhnunes.dev/en/docs/players/installation). You only do this once per game.
+
+### Copy the plugin
+
+The zip has a `tspe` folder. Copy it into the game's `bin\win_x64` folder, so the plugin ends up here:
+
+```
+<game folder>\bin\win_x64\tspe\sightline\sightline.dll
+```
+
+For Steam, the game folder is usually `C:\Program Files (x86)\Steam\steamapps\common\American Truck Simulator`.
+
+### Open Sightline
+
+Start the game and press :kbd[Ctrl + Shift + M].
+
+### Turn on multi-monitor mode
+
+Sightline edits the game's **custom multi-monitor mode**. If it is off, the window is dimmed and shows a single button: **Turn on multimon mode (restarts the game)**.
+
+Click it. The game saves your progress, closes, and Steam starts it again a moment later, already in the right mode. Open Sightline again and start editing.
+
+To go back to a single screen later, use **Turn off** on the **Settings** page (see [Hotkey and settings](../02-guides/07-hotkey-and-settings.mdx#back-to-one-screen)).
+
+::::
+
+> [!TIP] Already using multi-monitor mode?
+> If your game is already in custom multi-monitor mode, there is no button: Sightline picks up your current layout the first time you open it. Nothing changes until you press **Save**.
+
+> [!NOTE] Not using Steam?
+> Sightline asks Steam to start the game again. If your copy of the game is not on Steam, it still turns the mode on and closes the game; just start it again yourself.
+
+## Coming from Sightline 0.x
+
+Sightline 0.x was an SDK plugin in the game's `plugins` folder. Before you start Sightline 1.0, delete the old one:
+
+```
+<game folder>\bin\win_x64\plugins\sightline.dll
+<game folder>\bin\win_x64\plugins\sightline.ini
+```
+
+While the old `sightline.dll` is there, Sightline 1.0 stays off and says so in the game console.
+
+The first time Sightline 1.0 starts, it copies your files from the old folder to its new one:
+
+| From `Documents\<game>\.sightline\` | To `Documents\<game>\.tspe\sightline\` |
+| :--- | :--- |
+| `profiles\` | `layouts\` |
+| `backups\` | `backups\` |
+| `settings.ini` | `settings.ini` |
+
+The old `.sightline` folder is left exactly as it was. Once you are happy with 1.0, you can delete it yourself.
+
+## Updating
+
+Close the game and replace `sightline.dll` in `bin\win_x64\tspe\sightline\` with the new version. Your layouts, backups and settings are kept.
+
+## Uninstalling
+
+Delete the `sightline` folder in `bin\win_x64\tspe\`. Your `multimon_config.sii` stays as you last saved it. To remove Sightline's files too, delete `Documents\<game>\.tspe\sightline\`. TSPE stays installed for its other plugins; [its own guide](https://tspe.duhnunes.dev/en/docs/players/uninstall) explains how to remove it.
