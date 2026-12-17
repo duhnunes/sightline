@@ -232,7 +232,7 @@ Press the new keys... (Esc cancels)	Drücke die neuen Tasten... (Esc bricht ab)
 Hotkey is now %s	Das Tastenkürzel ist jetzt %s
 ON THE GAME SCREEN	AUF DEM SPIELBILDSCHIRM
 Show the views	Ansichten zeigen
-Outlines every view on the game screen; the selected one is highlighted.\nDrag the inside of a view to move it, an edge or corner to resize it.\nEdges stick to the window, the screens, the other views and the HUD.\nHold Alt while dragging to place it freely, Ctrl to resize from the center.\nDelete removes the selected view.	Umrandet jede Ansicht auf dem Spielbildschirm; die ausgewählte wird hervorgehoben.\nZiehe das Innere einer Ansicht, um sie zu verschieben, einen Rand oder eine Ecke, um die Größe zu ändern.\nRänder rasten am Fenster, an den Bildschirmen, an anderen Ansichten und am HUD ein.\nHalte Alt beim Ziehen für freie Platzierung, Strg zum Ändern der Größe von der Mitte aus.\nEntf entfernt die ausgewählte Ansicht.
+Outlines every view on the game screen; the selected one is highlighted.\nDrag the inside of a view to move it, an edge or corner to resize it.\nEdges stick to the window, the screens, the other views and the HUD.\nHold Alt while dragging to place it freely, Ctrl to resize from the center.\nDelete removes the selected view.\nCtrl+Left/Right opens the previous or next view, Ctrl+1 to 9 a view by its tab.	Umrandet jede Ansicht auf dem Spielbildschirm; die ausgewählte wird hervorgehoben.\nZiehe das Innere einer Ansicht, um sie zu verschieben, einen Rand oder eine Ecke, um die Größe zu ändern.\nRänder rasten am Fenster, an den Bildschirmen, an anderen Ansichten und am HUD ein.\nHalte Alt beim Ziehen für freie Platzierung, Strg zum Ändern der Größe von der Mitte aus.\nEntf entfernt die ausgewählte Ansicht.\nStrg+Links/Rechts öffnet die vorherige oder nächste Ansicht, Strg+1 bis 9 eine Ansicht nach ihrem Tab.
 Show the HUD	HUD zeigen
 A yellow bar along the bottom of the game screen marks where the game\ndraws its HUD and menus (set on the HUD page).\nViews still stick to its edges when it is hidden.	Ein gelber Balken unten auf dem Spielbildschirm markiert, wo das Spiel\nsein HUD und seine Menüs zeichnet (auf der HUD-Seite eingestellt).\nAnsichten rasten auch an seinen Rändern ein, wenn er versteckt ist.
 Screens side by side	Bildschirme nebeneinander
@@ -316,3 +316,24 @@ Translations made with AI: they may have mistakes.	Mit KI übersetzt: kann Fehle
 {key} types text, so it needs Ctrl or Alt	{key} tippt Text, braucht daher Strg oder Alt
 using %s	es wird %s verwendet
 choose another hotkey in Settings	wähle in den Einstellungen ein anderes Tastenkürzel
+Work it out from your screen and how far you sit	Aus deinem Bildschirm und deinem Sitzabstand berechnen
+Field of view from your screen	Sichtfeld aus deinem Bildschirm
+Works out the field of view that shows things at their real size, from your screen's size and how far you sit from it.	Berechnet das Sichtfeld, das die Dinge in echter Größe zeigt, aus der Größe deines Bildschirms und deinem Sitzabstand.
+Screen size	Bildschirmgröße
+Distance from your eyes	Abstand zu deinen Augen
+From your eyes to the screen in front of you, sitting as you drive.	Von deinen Augen zum Bildschirm vor dir, so wie du beim Fahren sitzt.
+Gap between screens	Abstand zwischen Bildschirmen
+From the edge of one screen's picture to the next: the two bezels. Used to turn the views.	Vom Rand des Bildes eines Bildschirms zum nächsten: die beiden Rahmen. Wird zum Drehen der Ansichten genutzt.
+Units	Einheiten
+The screen's picture: %s wide.	Bild des Bildschirms: %s breit.
+That view is gone.	Diese Ansicht gibt es nicht mehr.
+Too close: this view would cover 179 degrees or more.	Zu nah: diese Ansicht würde 179 Grad oder mehr abdecken.
+'%s' covers %.1f%s	'%s' deckt %.1f%s ab
+Use %.1f%s	%.1f%s verwenden
+'%s' now covers %.1f%s	'%s' deckt jetzt %.1f%s ab
+Apply to all views	Auf alle Ansichten anwenden
+Field of view and turn set on every view - Save to keep them	Sichtfeld und Drehung für alle Ansichten gesetzt - Speichern, um sie zu behalten
+Each view gets the angle of its part of the screens and is turned toward it.\nFor screens turned to face you. Turn, in views goes back to 0 and Vertical to Auto.	Jede Ansicht erhält den Winkel ihres Teils der Bildschirme und wird zu ihm gedreht.\nFür Bildschirme, die dir zugewandt sind. Drehen, in Ansichten wird 0 und Vertikal Auto.
+One monitor's diagonal in inches, as sold (27, 32...). Its shape comes from the game window.	Die Diagonale eines Monitors in Zoll, wie verkauft (27, 32...). Die Form kommt vom Spielfenster.
+Each monitor's picture: %s wide.	Bild jedes Monitors: %s breit.
+Needs two views or more.	Braucht zwei Ansichten oder mehr.

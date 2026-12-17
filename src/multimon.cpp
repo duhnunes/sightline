@@ -362,6 +362,49 @@ std::string set_ui_command(const char* attribute, float value)
 // The views also join seamlessly all around (360 wraps).
 const float kHeadingLeftSign = 1.0f;
 
+float screen_width_cm(const Screens& s)
+{
+    if (!(s.diagonal_cm > 0) || !(s.aspect > 0)) return 0;
+    return s.diagonal_cm * s.aspect / std::sqrt(s.aspect * s.aspect + 1.0f);
+}
+
+namespace {
+constexpr float kDegPerRad = 57.29577951f;
+}
+
+namespace {
+// `right_edge`: x is where a view ends, so a point on the seam between two
+// screens belongs to the screen on its left (else to the one on its right).
+float sight_angle_at(const Screens& s, float x, bool right_edge)
+{
+    const float w = screen_width_cm(s), d = s.distance_cm;
+    const int n = std::max(1, s.across);
+    if (!(w > 0) || !(d > 0)) return 0;
+    const float pos = std::clamp(x, 0.0f, 1.0f) * n;
+    const float seam = std::round(pos);
+    int k = std::min(static_cast<int>(pos), n - 1); // the screen holding x
+    if (std::fabs(pos - seam) < 1e-4f) k = std::clamp(static_cast<int>(seam) - (right_edge ? 1 : 0), 0, n - 1);
+    const float along = (pos - k - 0.5f) * w;              // from that screen's center
+    const float screen_step = 2 * std::atan(w / (2 * d)) + 2 * std::atan(std::max(0.0f, s.gap_cm) / (2 * d));
+    return ((k - (n - 1) * 0.5f) * screen_step + std::atan(along / d)) * kDegPerRad;
+}
+} // namespace
+
+float sight_angle(const Screens& s, float x) { return sight_angle_at(s, x, false); }
+
+std::optional<Aim> aim(const Screens& s, float x0, float x1)
+{
+    if (!(screen_width_cm(s) > 0) || !(s.distance_cm > 0) || !(x1 > x0)) return std::nullopt;
+    const float a0 = sight_angle_at(s, x0, false), a1 = sight_angle_at(s, x1, true);
+    Aim out;
+    out.fov = a1 - a0;
+    // + to the right in sight; the game's heading turns left when positive.
+    out.heading = -kHeadingLeftSign * (a0 + a1) * 0.5f;
+    if (std::fabs(out.heading) < 1e-4f) out.heading = 0;
+    if (!(out.fov > 0) || out.fov >= 179.0f) return std::nullopt;
+    return out;
+}
+
 std::vector<Monitor> panorama_views(const Panorama& p)
 {
     if (p.views < kPanoramaMinViews || p.views > kPanoramaMaxViews || !(p.total_deg >= 30 && p.total_deg <= 360)) return {};

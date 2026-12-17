@@ -65,6 +65,14 @@ i18n::Lang g_lang_choice = i18n::Lang::count;
 // cannot tell where they meet: the user says how many identical screens there
 // are and the width is split evenly (right for any aspect ratio, 16:9 or 21:9).
 int g_screens_across = 1;
+// The field of view calculator's measures (settings.ini: fov_screen, fov_distance,
+// fov_gap, fov_units), kept so the next view needs one click.
+float g_fov_screen_in = 27.0f;   // one screen's diagonal, inches
+float g_fov_distance_cm = 70.0f; // eyes to the screen in front
+float g_fov_gap_cm = 0.0f;       // between two screens' pictures (bezels)
+bool g_fov_inches = false;       // show the distances in inches
+bool g_open_fov_calc = false;
+std::string g_fov_view;          // the view the calculator was opened from
 // The Sightline window's place on the screen (x y width height), remembered
 // in sightline.ini next to the DLL. Width 0 = never placed yet: use the default.
 float g_window[4] = {40, 40, 0, 0};
@@ -339,6 +347,12 @@ std::string settings_help()
            "#  screens_across . Screens side by side in one Eyefinity / Surround display,\n"
            "#                   so the views snap where each screen ends. 1 to 6 (default 1).\n"
            "#\n"
+           "#  fov_screen, fov_distance, fov_gap, fov_units\n"
+           "#                   The field of view calculator's last measures: one monitor's\n"
+           "#                   diagonal in inches (default 27), eyes to screen and the gap\n"
+           "#                   between two screens' pictures in cm (defaults 70 and 0), and\n"
+           "#                   the unit it shows them in: cm (default) or in.\n"
+           "#\n"
            "#  show_hud ....... The yellow bar that marks the HUD on the game screen.\n"
            "#                   1 = shown (default), 0 = hidden\n"
            "#\n"
@@ -357,6 +371,14 @@ void save_settings()
     s["language"] = g_lang_choice == i18n::Lang::count ? "auto" : i18n::code(g_lang_choice);
     s["screens_across"] = std::to_string(g_screens_across);
     s["max_backups"] = std::to_string(g_max_backups);
+    char num[32];
+    snprintf(num, sizeof(num), "%g", g_fov_screen_in);
+    s["fov_screen"] = num;
+    snprintf(num, sizeof(num), "%g", g_fov_distance_cm);
+    s["fov_distance"] = num;
+    snprintf(num, sizeof(num), "%g", g_fov_gap_cm);
+    s["fov_gap"] = num;
+    s["fov_units"] = g_fov_inches ? "in" : "cm";
     if (!store::write_settings(g_sl_dir / "settings.ini", s, settings_help()))
         log::line("app: could not write settings.ini");
 }
@@ -414,6 +436,16 @@ void load_settings()
     if (auto it = s.find("language"); it != s.end()) g_lang_choice = i18n::from_code(it->second); // "auto" or unknown: the game's
     if (auto it = s.find("screens_across"); it != s.end())
         g_screens_across = std::clamp(std::atoi(it->second.c_str()), 1, 6);
+    auto number = [&](const char* key, float& out, float lo, float hi) {
+        if (auto it = s.find(key); it != s.end()) {
+            const float v = static_cast<float>(std::atof(it->second.c_str()));
+            if (v >= lo && v <= hi) out = v;
+        }
+    };
+    number("fov_screen", g_fov_screen_in, 10, 100);
+    number("fov_distance", g_fov_distance_cm, 20, 300);
+    number("fov_gap", g_fov_gap_cm, 0, 20);
+    if (auto it = s.find("fov_units"); it != s.end()) g_fov_inches = it->second == "in";
 
     hotkey::Hotkey key = *hotkey::parse(hotkey::kDefault);
     g_hotkey_text = hotkey::kDefault;
@@ -1070,6 +1102,7 @@ enum Page { kLayout, kStart, kHud, kLayouts, kBackups, kSettings, kPageCount };
 const char* const kPageNames[kPageCount] = {TN("Views"), TN("Start from..."), TN("HUD"), TN("Layouts"), TN("Backups"), TN("Settings")};
 
 #define DEG "%.1f\xC2\xB0" // "12.5 degrees", with the degree sign
+#define DEG_SIGN "\xC2\xB0"
 
 // One field of a view, shown in friendly terms. scale: shown = stored * scale
 // (100 for the 0..1 values, shown as percent). comp: x/y/z of a vector.
@@ -1136,7 +1169,15 @@ void draw_field(Monitor& m, const Field& f)
     snprintf(help, sizeof(help), T("%s\n\nIn multimon_config.sii: %s%s"), T(f.help ? f.help : a.help), a.name,
              a.heavy ? T("\nApplied when you let go: changing it live makes the game stutter.") : "");
     // The leading "\n" of the key stays: it is the line break before the warning.
-    theme::row(T(f.label), help, 0.0f, a.danger_off ? T("\nWARNING: turning it off crashed the game in testing.") : nullptr);
+    const char* warning = a.danger_off ? T("\nWARNING: turning it off crashed the game in testing.") : nullptr;
+    if (std::strcmp(a.name, "horizontal_fov_override") == 0) {
+        if (theme::row_with_calculator(T(f.label), help, T("Work it out from your screen and how far you sit"), warning)) {
+            g_fov_view = m.name;
+            g_open_fov_calc = true;
+        }
+    } else {
+        theme::row(T(f.label), help, 0.0f, warning);
+    }
 
     // A number that differs from multimon_config.sii gets a reset button.
     float* value = a.kind == Kind::number ? &(m.*(a.number)) : a.kind == Kind::vec3 ? &(m.*(a.vec3))[f.comp] : nullptr;
@@ -1418,6 +1459,151 @@ bool draw_view(Monitor& m)
     return true;
 }
 
+// --- Field of view calculator ---------------------------------------------------
+
+multimon::Screens fov_screens()
+{
+    multimon::Screens s;
+    s.diagonal_cm = g_fov_screen_in * 2.54f;
+    s.distance_cm = g_fov_distance_cm;
+    s.gap_cm = g_fov_gap_cm;
+    s.across = std::max<int>(1, static_cast<int>(g_cfg.monitors.size())); // one screen per view
+    // The shape of one screen, from the game window's real pixels.
+    float w = ImGui::GetIO().DisplaySize.x, h = ImGui::GetIO().DisplaySize.y;
+    RECT client{};
+    if (HWND hwnd = static_cast<HWND>(host::window()); hwnd && GetClientRect(hwnd, &client) && client.right > 0 && client.bottom > 0) {
+        w = static_cast<float>(client.right);
+        h = static_cast<float>(client.bottom);
+    }
+    if (w > 0 && h > 0) s.aspect = w / s.across / h;
+    return s;
+}
+
+// A length field shown in cm or inches, kept in cm.
+bool length_field(const char* id, float* cm, float lo_cm, float hi_cm)
+{
+    float v = g_fov_inches ? *cm / 2.54f : *cm;
+    const bool changed = theme::drag_float(id, &v, g_fov_inches ? 0.1f : 0.5f, g_fov_inches ? lo_cm / 2.54f : lo_cm,
+                                           g_fov_inches ? hi_cm / 2.54f : hi_cm, g_fov_inches ? "%.1f in" : "%.1f cm");
+    if (changed) *cm = std::clamp(g_fov_inches ? v * 2.54f : v, lo_cm, hi_cm);
+    keep_dragging();
+    return changed;
+}
+
+void set_view_values(Monitor& m, const char* attr, float value)
+{
+    const Attribute& a = attribute(attr);
+    m.*(a.number) = value;
+    run(multimon::set_command(m.name, a, m));
+}
+
+void draw_fov_popup()
+{
+    if (g_open_fov_calc) {
+        ImGui::OpenPopup("fov_calc");
+        g_open_fov_calc = false;
+    }
+    ImGui::SetNextWindowSize(ImVec2(ImGui::GetFontSize() * 30, 0));
+    if (!ImGui::BeginPopupModal("fov_calc", nullptr, kModalFlags)) return;
+    theme::page_title(T("Field of view from your screen"));
+    ImGui::PushTextWrapPos(0);
+    ImGui::TextDisabled(T("Works out the field of view that shows things at their real size, from your screen's size and how far you sit from it."));
+    ImGui::PopTextWrapPos();
+    ImGui::Spacing();
+
+    // The measures are saved when the window closes (and the unit at once).
+    theme::row(T("Screen size"), T("One monitor's diagonal in inches, as sold (27, 32...). Its shape comes from the game window."));
+    theme::drag_float("##fov_screen", &g_fov_screen_in, 0.1f, 10, 100, "%.1f\"");
+    keep_dragging();
+    theme::row(T("Distance from your eyes"), T("From your eyes to the screen in front of you, sitting as you drive."));
+    length_field("##fov_distance", &g_fov_distance_cm, 20, 300);
+    if (g_cfg.monitors.size() > 1) {
+        theme::row(T("Gap between screens"),
+                   T("From the edge of one screen's picture to the next: the two bezels. Used to turn the views."));
+        length_field("##fov_gap", &g_fov_gap_cm, 0, 20);
+    }
+    theme::row(T("Units"), nullptr);
+    const float half = (theme::value_width() - ImGui::GetStyle().ItemSpacing.x) * 0.5f;
+    if (theme::primary_button("cm##fov_cm", !g_fov_inches, ImVec2(half, 0))) { g_fov_inches = false; save_settings(); }
+    ImGui::SameLine();
+    if (theme::primary_button("in##fov_in", g_fov_inches, ImVec2(half, 0))) { g_fov_inches = true; save_settings(); }
+
+    const multimon::Screens screens = fov_screens();
+    const float sw = multimon::screen_width_cm(screens);
+    char size[96];
+    if (g_fov_inches) snprintf(size, sizeof(size), "%.1f in", sw / 2.54f);
+    else snprintf(size, sizeof(size), "%.1f cm", sw);
+    ImGui::Spacing();
+    if (screens.across > 1)
+        ImGui::TextDisabled(T("Each monitor's picture: %s wide."), size);
+    else
+        ImGui::TextDisabled(T("The screen's picture: %s wide."), size);
+
+    Monitor* view = nullptr;
+    for (Monitor& m : g_cfg.monitors)
+        if (m.name == g_fov_view) view = &m;
+    const auto aim = view ? multimon::aim(screens, view->normalized_x, view->normalized_x + view->normalized_width) : std::nullopt;
+    ImGui::Spacing();
+    if (!view) {
+        ImGui::TextColored(ImVec4(1, 0.6f, 0.4f, 1), T("That view is gone."));
+    } else if (!aim) {
+        ImGui::TextColored(ImVec4(1, 0.6f, 0.4f, 1), T("Too close: this view would cover 179 degrees or more."));
+    } else {
+        ImGui::Text(T("'%s' covers %.1f%s"), view->name.c_str(), aim->fov, DEG_SIGN);
+    }
+    ImGui::Spacing();
+
+    ImGui::BeginDisabled(!aim);
+    char use[96];
+    snprintf(use, sizeof(use), T("Use %.1f%s"), aim ? aim->fov : 0.0f, DEG_SIGN);
+    if (theme::primary_button(use, true) && view && aim) {
+        checkpoint();
+        set_view_values(*view, "horizontal_fov_override", aim->fov);
+        if (view->vertical_fov_override != 0) set_view_values(*view, "vertical_fov_override", 0); // else it would win
+        g_dirty = true;
+        status(false, T("'%s' now covers %.1f%s"), view->name.c_str(), aim->fov, DEG_SIGN);
+        save_settings();
+        ImGui::CloseCurrentPopup();
+    }
+    ImGui::EndDisabled();
+    ImGui::SameLine();
+    // Every view, from where it sits on the screens.
+    std::vector<std::optional<multimon::Aim>> all;
+    // One view: "Use" already does it.
+    const bool one_view = g_cfg.monitors.size() < 2;
+    bool all_ok = !one_view;
+    for (const Monitor& m : g_cfg.monitors) {
+        all.push_back(multimon::aim(screens, m.normalized_x, m.normalized_x + m.normalized_width));
+        all_ok = all_ok && all.back().has_value();
+    }
+    ImGui::BeginDisabled(!all_ok);
+    if (ImGui::Button(T("Apply to all views")) && all_ok) {
+        checkpoint();
+        for (size_t i = 0; i < g_cfg.monitors.size(); ++i) {
+            Monitor& m = g_cfg.monitors[i];
+            set_view_values(m, "horizontal_fov_override", all[i]->fov);
+            set_view_values(m, "heading_offset", all[i]->heading);
+            if (m.horizontal_fov_relative_offset != 0) set_view_values(m, "horizontal_fov_relative_offset", 0);
+            if (m.vertical_fov_override != 0) set_view_values(m, "vertical_fov_override", 0);
+        }
+        g_dirty = true;
+        status(false, T("Field of view and turn set on every view - Save to keep them"));
+        save_settings();
+        ImGui::CloseCurrentPopup();
+    }
+    ImGui::EndDisabled();
+    if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
+        ImGui::SetTooltip("%s", one_view ? T("Needs two views or more.")
+                                          : T("Each view gets the angle of its part of the screens and is turned toward it.\n"
+                                                "For screens turned to face you. Turn, in views goes back to 0 and Vertical to Auto."));
+    ImGui::SameLine();
+    if (ImGui::Button(T("Cancel")) || dismissed()) {
+        save_settings(); // the measures typed are kept even without using them
+        ImGui::CloseCurrentPopup();
+    }
+    ImGui::EndPopup();
+}
+
 void draw_layout_page()
 {
     const int request = g_select_request;
@@ -1451,6 +1637,7 @@ void draw_layout_page()
         ImGui::EndTabBar();
     }
     draw_add_view_popup();
+    draw_fov_popup();
 }
 
 // --- Page: HUD -------------------------------------------------------------------
@@ -2361,7 +2548,8 @@ void draw_settings_page()
                "Drag the inside of a view to move it, an edge or corner to resize it.\n"
                "Edges stick to the window, the screens, the other views and the HUD.\n"
                "Hold Alt while dragging to place it freely, Ctrl to resize from the center.\n"
-               "Delete removes the selected view."));
+               "Delete removes the selected view.\n"
+               "Ctrl+Left/Right opens the previous or next view, Ctrl+1 to 9 a view by its tab."));
     if (ImGui::Checkbox("##show_views", &g_show_views)) save_settings();
     theme::row(T("Show the HUD"),
                T("A yellow bar along the bottom of the game screen marks where the game\n"
@@ -2861,6 +3049,26 @@ void draw()
         !g_view_drag.active && !ImGui::IsPopupOpen("", ImGuiPopupFlags_AnyPopupId) &&
         ImGui::IsKeyPressed(ImGuiKey_Delete, false))
         remove_view(std::string(g_cfg.monitors[g_selected].name));
+    // Ctrl+Left / Ctrl+Right open the previous / next view (round the end),
+    // Ctrl+1 to 9 the view of that tab. Not while typing: text fields move by
+    // word with Ctrl+arrows.
+    if (g_page == kLayout && g_mode == 4 && !g_cfg.monitors.empty() && io.KeyCtrl && !io.KeyAlt && !io.KeyShift &&
+        !io.WantTextInput && !ImGui::IsAnyItemActive() && !g_view_drag.active &&
+        !ImGui::IsPopupOpen("", ImGuiPopupFlags_AnyPopupId)) {
+        const int n = static_cast<int>(g_cfg.monitors.size());
+        const int at = g_selected >= 0 && g_selected < n ? g_selected : -1;
+        int to = -1;
+        if (ImGui::IsKeyPressed(ImGuiKey_LeftArrow)) to = at < 0 ? n - 1 : (at + n - 1) % n;
+        else if (ImGui::IsKeyPressed(ImGuiKey_RightArrow)) to = at < 0 ? 0 : (at + 1) % n;
+        for (int k = 0; k < 9 && to < 0; ++k)
+            if (k < n && (ImGui::IsKeyPressed(static_cast<ImGuiKey>(ImGuiKey_1 + k), false) ||
+                          ImGui::IsKeyPressed(static_cast<ImGuiKey>(ImGuiKey_Keypad1 + k), false)))
+                to = k;
+        if (to >= 0) {
+            g_selected = to;
+            g_select_request = to;
+        }
+    }
 
     if (!console::available()) {
         ImGui::TextColored(ImVec4(1, 0.4f, 0.4f, 1), T("The game console can't be used on this game version until TSPE is updated."));

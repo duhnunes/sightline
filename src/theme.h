@@ -27,6 +27,9 @@ bool section(const char* label, bool default_open = true);
 // widgets placed after it on the same line (e.g. a button). `warning`, if
 // any, is shown in red under the help.
 void row(const char* name, const char* help = nullptr, float right_reserve = 0.0f, const char* warning = nullptr);
+// row() with a small calculator button at the end of the name bar (the value
+// keeps its width and the reset slot stays free). True when it was clicked.
+bool row_with_calculator(const char* name, const char* help, const char* button_tooltip, const char* warning = nullptr);
 
 // Side menu entry: returns true when clicked. The selected one has a cyan bar.
 bool nav_item(const char* label, bool selected);

@@ -232,7 +232,7 @@ Press the new keys... (Esc cancels)	Stiskněte nové klávesy... (Esc ruší)
 Hotkey is now %s	Zkratka je nyní %s
 ON THE GAME SCREEN	NA OBRAZOVCE HRY
 Show the views	Zobrazit pohledy
-Outlines every view on the game screen; the selected one is highlighted.\nDrag the inside of a view to move it, an edge or corner to resize it.\nEdges stick to the window, the screens, the other views and the HUD.\nHold Alt while dragging to place it freely, Ctrl to resize from the center.\nDelete removes the selected view.	Ohraničí každý pohled na obrazovce hry; vybraný je zvýrazněn.\nTáhněte vnitřek pohledu pro přesun, okraj nebo roh pro změnu velikosti.\nOkraje se přichytávají k oknu, obrazovkám, ostatním pohledům a HUD.\nPodržte Alt při tažení pro volné umístění, Ctrl pro změnu velikosti od středu.\nDelete odebere vybraný pohled.
+Outlines every view on the game screen; the selected one is highlighted.\nDrag the inside of a view to move it, an edge or corner to resize it.\nEdges stick to the window, the screens, the other views and the HUD.\nHold Alt while dragging to place it freely, Ctrl to resize from the center.\nDelete removes the selected view.\nCtrl+Left/Right opens the previous or next view, Ctrl+1 to 9 a view by its tab.	Ohraničí každý pohled na obrazovce hry; vybraný je zvýrazněn.\nTáhněte vnitřek pohledu pro přesun, okraj nebo roh pro změnu velikosti.\nOkraje se přichytávají k oknu, obrazovkám, ostatním pohledům a HUD.\nPodržte Alt při tažení pro volné umístění, Ctrl pro změnu velikosti od středu.\nDelete odebere vybraný pohled.\nCtrl+šipka vlevo/vpravo otevře předchozí nebo další pohled, Ctrl+1 až 9 pohled podle jeho karty.
 Show the HUD	Zobrazit HUD
 A yellow bar along the bottom of the game screen marks where the game\ndraws its HUD and menus (set on the HUD page).\nViews still stick to its edges when it is hidden.	Žlutý pruh dole na obrazovce hry ukazuje, kde hra\nvykresluje HUD a nabídky (nastavuje se na stránce HUD).\nPohledy se k jeho okrajům přichytávají, i když je skrytý.
 Screens side by side	Obrazovky vedle sebe
@@ -316,3 +316,24 @@ Translations made with AI: they may have mistakes.	Přeloženo pomocí AI: můž
 {key} types text, so it needs Ctrl or Alt	{key} píše text, proto potřebuje Ctrl nebo Alt
 using %s	použije se %s
 choose another hotkey in Settings	zvolte jinou zkratku v Nastavení
+Work it out from your screen and how far you sit	Spočítat z obrazovky a vzdálenosti, ve které sedíte
+Field of view from your screen	Zorné pole podle obrazovky
+Works out the field of view that shows things at their real size, from your screen's size and how far you sit from it.	Spočítá zorné pole, které ukazuje věci ve skutečné velikosti, z velikosti obrazovky a vzdálenosti, ve které od ní sedíte.
+Screen size	Velikost obrazovky
+Distance from your eyes	Vzdálenost od očí
+From your eyes to the screen in front of you, sitting as you drive.	Od vašich očí k obrazovce před vámi, když sedíte jako při řízení.
+Gap between screens	Mezera mezi obrazovkami
+From the edge of one screen's picture to the next: the two bezels. Used to turn the views.	Od okraje obrazu jedné obrazovky k další: oba rámečky. Slouží k natočení pohledů.
+Units	Jednotky
+The screen's picture: %s wide.	Obraz obrazovky: šířka %s.
+That view is gone.	Ten pohled už neexistuje.
+Too close: this view would cover 179 degrees or more.	Příliš blízko: tento pohled by pokryl 179 stupňů nebo víc.
+'%s' covers %.1f%s	'%s' pokrývá %.1f%s
+Use %.1f%s	Použít %.1f%s
+'%s' now covers %.1f%s	'%s' nyní pokrývá %.1f%s
+Apply to all views	Použít na všechny pohledy
+Field of view and turn set on every view - Save to keep them	Zorné pole a natočení nastaveny u všech pohledů - Uložit pro jejich zachování
+Each view gets the angle of its part of the screens and is turned toward it.\nFor screens turned to face you. Turn, in views goes back to 0 and Vertical to Auto.	Každý pohled dostane úhel své části obrazovek a natočí se k ní.\nPro obrazovky natočené k vám. Otočení, v pohledech se vrátí na 0 a Svislé na Auto.
+One monitor's diagonal in inches, as sold (27, 32...). Its shape comes from the game window.	Úhlopříčka jednoho monitoru v palcích, jak se prodává (27, 32...). Jeho tvar se bere z okna hry.
+Each monitor's picture: %s wide.	Obraz každého monitoru: šířka %s.
+Needs two views or more.	Potřebuje dva pohledy nebo víc.

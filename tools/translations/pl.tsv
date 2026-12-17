@@ -232,7 +232,7 @@ Press the new keys... (Esc cancels)	Naciśnij nowe klawisze... (Esc anuluje)
 Hotkey is now %s	Skrót to teraz %s
 ON THE GAME SCREEN	NA EKRANIE GRY
 Show the views	Pokaż widoki
-Outlines every view on the game screen; the selected one is highlighted.\nDrag the inside of a view to move it, an edge or corner to resize it.\nEdges stick to the window, the screens, the other views and the HUD.\nHold Alt while dragging to place it freely, Ctrl to resize from the center.\nDelete removes the selected view.	Obrysowuje każdy widok na ekranie gry; zaznaczony jest wyróżniony.\nPrzeciągnij wnętrze widoku, aby go przesunąć, krawędź lub róg, aby zmienić rozmiar.\nKrawędzie przyciągają się do okna, ekranów, innych widoków i HUD.\nPrzytrzymaj Alt podczas przeciągania, aby ustawić swobodnie, Ctrl, aby zmieniać rozmiar od środka.\nDelete usuwa zaznaczony widok.
+Outlines every view on the game screen; the selected one is highlighted.\nDrag the inside of a view to move it, an edge or corner to resize it.\nEdges stick to the window, the screens, the other views and the HUD.\nHold Alt while dragging to place it freely, Ctrl to resize from the center.\nDelete removes the selected view.\nCtrl+Left/Right opens the previous or next view, Ctrl+1 to 9 a view by its tab.	Obrysowuje każdy widok na ekranie gry; zaznaczony jest wyróżniony.\nPrzeciągnij wnętrze widoku, aby go przesunąć, krawędź lub róg, aby zmienić rozmiar.\nKrawędzie przyciągają się do okna, ekranów, innych widoków i HUD.\nPrzytrzymaj Alt podczas przeciągania, aby ustawić swobodnie, Ctrl, aby zmieniać rozmiar od środka.\nDelete usuwa zaznaczony widok.\nCtrl+strzałka w lewo/prawo otwiera poprzedni lub następny widok, Ctrl+1 do 9 widok według jego karty.
 Show the HUD	Pokaż HUD
 A yellow bar along the bottom of the game screen marks where the game\ndraws its HUD and menus (set on the HUD page).\nViews still stick to its edges when it is hidden.	Żółty pasek na dole ekranu gry pokazuje, gdzie gra\nrysuje swój HUD i menu (ustawiane na stronie HUD).\nWidoki nadal przyciągają się do jego krawędzi, gdy jest ukryty.
 Screens side by side	Ekrany obok siebie
@@ -316,3 +316,24 @@ Translations made with AI: they may have mistakes.	Przetłumaczone przez AI: mo�
 {key} types text, so it needs Ctrl or Alt	{key} wpisuje tekst, więc wymaga Ctrl lub Alt
 using %s	używany jest %s
 choose another hotkey in Settings	wybierz inny skrót w Ustawieniach
+Work it out from your screen and how far you sit	Oblicz z ekranu i odległości, w jakiej siedzisz
+Field of view from your screen	Pole widzenia z twojego ekranu
+Works out the field of view that shows things at their real size, from your screen's size and how far you sit from it.	Oblicza pole widzenia, które pokazuje rzeczy w rzeczywistym rozmiarze, na podstawie rozmiaru ekranu i odległości, w jakiej siedzisz.
+Screen size	Rozmiar ekranu
+Distance from your eyes	Odległość od oczu
+From your eyes to the screen in front of you, sitting as you drive.	Od twoich oczu do ekranu przed tobą, siedząc jak podczas jazdy.
+Gap between screens	Odstęp między ekranami
+From the edge of one screen's picture to the next: the two bezels. Used to turn the views.	Od krawędzi obrazu jednego ekranu do następnego: dwie ramki. Służy do obracania widoków.
+Units	Jednostki
+The screen's picture: %s wide.	Obraz ekranu: %s szerokości.
+That view is gone.	Tego widoku już nie ma.
+Too close: this view would cover 179 degrees or more.	Za blisko: ten widok obejmowałby 179 stopni lub więcej.
+'%s' covers %.1f%s	'%s' obejmuje %.1f%s
+Use %.1f%s	Użyj %.1f%s
+'%s' now covers %.1f%s	'%s' obejmuje teraz %.1f%s
+Apply to all views	Zastosuj do wszystkich widoków
+Field of view and turn set on every view - Save to keep them	Pole widzenia i obrót ustawione we wszystkich widokach - Zapisz, aby je zachować
+Each view gets the angle of its part of the screens and is turned toward it.\nFor screens turned to face you. Turn, in views goes back to 0 and Vertical to Auto.	Każdy widok dostaje kąt swojej części ekranów i jest w jej stronę obrócony.\nDla ekranów zwróconych do ciebie. Obrót, w widokach wraca do 0, a Pionowe do Auto.
+One monitor's diagonal in inches, as sold (27, 32...). Its shape comes from the game window.	Przekątna jednego monitora w calach, jak w sprzedaży (27, 32...). Jego kształt wynika z okna gry.
+Each monitor's picture: %s wide.	Obraz każdego monitora: %s szerokości.
+Needs two views or more.	Potrzeba co najmniej dwóch widoków.

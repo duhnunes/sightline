@@ -165,6 +165,7 @@ static std::string sii(const std::vector<View>& views, float ui_x, float ui_w, b
 // One picture: a page, the multimon mode, the window size, and clicks
 // (frame, x, y) to open menus or rows before the picture is taken.
 struct Click { int frame; float x, y; };
+struct Key { int frame; ImGuiKey key; }; // pressed with Ctrl on that frame, released on the next
 struct Shot {
     const char* name;
     int page;
@@ -174,6 +175,7 @@ struct Shot {
     bool no_profiles = false;
     bool no_running_profile = false; // no profile runs: a loaded one shows ACTIVE · CHANGED
     int scroll = 0;                  // mouse wheel steps down the page
+    std::vector<Key> keys = {};
 };
 
 int main(int argc, char** argv)
@@ -281,6 +283,14 @@ int main(int argc, char** argv)
     const Click kNew{2, 876, 163};              // Profiles: "Save current layout"
     const std::vector<Shot> shots = {
         {"1-layout", 0},
+        // Ctrl+Left from the first view goes round to the last; Ctrl+2 opens the second.
+        // (Before the shots that type: a field left active would hold the keys.)
+        {"1g-layout-ctrl-left", 0, 4, 900, {}, false, false, 0, {{3, ImGuiKey_LeftArrow}}},
+        {"1h-layout-ctrl-2", 0, 4, 900, {}, false, false, 0, {{3, ImGuiKey_2}}},
+        // The field of view rows: the calculator button at the end of Horizontal's name,
+        // then the calculator it opens.
+        {"1i-layout-fov-rows", 0, 4, 900, {}, false, false, 10},
+        {"1j-layout-fov-calculator", 0, 4, 900, {{5, 503, 446}, {6, 503, 446}}, false, false, 10},
         {"1b-layout-rename", 0, 4, 900, {{2, 812, 163}, {3, 812, 163}}},
         {"1c-layout-rename-click-outside", 0, 4, 900, {{2, 812, 163}, {3, 812, 163}, {5, 150, 650}, {6, 150, 650}}},
         // Double-click on Height: typing a value, the text stays centered.
@@ -320,7 +330,7 @@ int main(int argc, char** argv)
         write_text(g_data / "window.ini",
                    "window=60 30 " + std::to_string(shot.window_w) + " 800\npage=" + std::to_string(shot.page) + "\n");
         sl::app::start("ats", g_data); // reads the page and the window place written above
-        const int frames = shot.clicks.empty() && !shot.scroll ? 4 : 9; // tabs, sizes and the font atlas settle
+        const int frames = shot.clicks.empty() && !shot.scroll && shot.keys.empty() ? 4 : 9; // tabs, sizes and the font atlas settle
         for (int frame = 0; frame < frames; ++frame) {
             ImGui_ImplDX11_NewFrame();
             ImGui_ImplWin32_NewFrame();
@@ -345,6 +355,15 @@ int main(int argc, char** argv)
                 io.AddMousePosEvent(600, 500);
                 io.AddMouseWheelEvent(0, -static_cast<float>(shot.scroll));
             } else if (!clicked) io.AddMousePosEvent(-FLT_MAX, -FLT_MAX);
+            for (const Key& k : shot.keys) {
+                if (k.frame == frame) {
+                    io.AddKeyEvent(ImGuiMod_Ctrl, true);
+                    io.AddKeyEvent(k.key, true);
+                } else if (k.frame + 1 == frame) {
+                    io.AddKeyEvent(k.key, false);
+                    io.AddKeyEvent(ImGuiMod_Ctrl, false);
+                }
+            }
             ImGui::NewFrame();
             if (frame == 0 && !GImGui->OpenPopupStack.empty()) ImGui::ClosePopupToLevel(0, false);
             // The window already exists, so the saved place is not read again:

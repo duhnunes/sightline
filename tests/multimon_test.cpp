@@ -238,6 +238,40 @@ int main()
         CHECK(fix_view_names(real, &none) == real && none.empty(), "safe names: text unchanged byte for byte");
     }
 
+    // 7c) field of view from the player's screens (values worked out by hand)
+    {
+        Screens one;
+        one.diagonal_cm = 27 * 2.54f; // a 27" 16:9 screen
+        one.distance_cm = 70;
+        CHECK(std::fabs(screen_width_cm(one) - 59.773f) < 0.01f, "27\" 16:9 is 59.8 cm wide");
+        auto whole = aim(one, 0, 1);
+        CHECK(whole && std::fabs(whole->fov - 46.240f) < 0.01f && whole->heading == 0, "one screen at 70 cm: 46.2 deg, straight ahead");
+        auto left_half = aim(one, 0, 0.5f);
+        CHECK(left_half && std::fabs(left_half->fov - 23.120f) < 0.01f && std::fabs(left_half->heading - 11.560f) < 0.01f,
+              "left half: half the angle, turned left");
+        Screens three = one;
+        three.across = 3;
+        auto l = aim(three, 0, 1.0f / 3), c = aim(three, 1.0f / 3, 2.0f / 3), r = aim(three, 2.0f / 3, 1);
+        CHECK(l && c && r && std::fabs(l->fov - 46.240f) < 0.01f && std::fabs(c->fov - 46.240f) < 0.01f &&
+                  std::fabs(r->fov - 46.240f) < 0.01f,
+              "three screens: each view covers one screen");
+        CHECK(l && c && r && std::fabs(l->heading - 46.240f) < 0.01f && c->heading == 0 && std::fabs(r->heading + 46.240f) < 0.01f,
+              "three screens: sides turned by one screen, left positive");
+        three.gap_cm = 2;
+        auto lg = aim(three, 0, 1.0f / 3);
+        CHECK(lg && std::fabs(lg->fov - 46.240f) < 0.01f && std::fabs(lg->heading - 47.877f) < 0.01f, "bezels add their angle to the turn");
+        Screens ultrawide;
+        ultrawide.diagonal_cm = 34 * 2.54f;
+        ultrawide.aspect = 21.0f / 9.0f;
+        ultrawide.distance_cm = 60;
+        auto uw = aim(ultrawide, 0, 1);
+        CHECK(uw && std::fabs(uw->fov - 66.968f) < 0.01f, "34\" 21:9 at 60 cm: 67.0 deg");
+        Screens close = three;
+        close.distance_cm = 5;
+        CHECK(!aim(close, 0, 1), "179 deg or more: no answer");
+        CHECK(!aim(Screens{}, 0, 1), "screens not set: no answer");
+    }
+
     // 8) where the file lives
     const std::wstring dir = config_dir("ats");
     CHECK(dir.size() > 24 && dir.substr(dir.size() - 24) == L"American Truck Simulator", "ATS documents folder");

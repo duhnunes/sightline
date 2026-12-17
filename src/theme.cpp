@@ -181,18 +181,65 @@ bool section(const char* label, bool default_open)
     return open;
 }
 
+namespace {
+// A pocket calculator: body, display, two rows of keys.
+void draw_calculator(ImDrawList* dl, ImVec2 p, float s, ImU32 col)
+{
+    const float bw = std::floor(s * 0.44f), bh = std::floor(s * 0.58f);
+    const ImVec2 a(std::floor(p.x + (s - bw) * 0.5f), std::floor(p.y + (s - bh) * 0.5f)), b(a.x + bw, a.y + bh);
+    const float t = std::max(1.0f, std::floor(s * 0.06f));
+    dl->AddRect(a, b, col, s * 0.06f, ImDrawFlags_None, t);
+    const float m = std::floor(bw * 0.2f);
+    dl->AddRectFilled(ImVec2(a.x + m, a.y + m), ImVec2(b.x - m, a.y + m + std::max(2.0f, bh * 0.16f)), col);
+    const float k = std::max(2.0f, std::floor(bw * 0.17f));
+    for (int row = 0; row < 2; ++row)
+        for (int i = 0; i < 2; ++i) {
+            const float x = i == 0 ? a.x + m : b.x - m - k;
+            const float y = b.y - m - k - row * (k + std::floor(bh * 0.1f));
+            dl->AddRectFilled(ImVec2(x, y), ImVec2(x + k, y + k), col);
+        }
+}
+
+bool row_impl(const char* name, const char* help, float right_reserve, const char* warning, const char* tool_tooltip);
+} // namespace
+
 void row(const char* name, const char* help, float right_reserve, const char* warning)
+{
+    row_impl(name, help, right_reserve, warning, nullptr);
+}
+
+bool row_with_calculator(const char* name, const char* help, const char* button_tooltip, const char* warning)
+{
+    return row_impl(name, help, 0.0f, warning, button_tooltip);
+}
+
+namespace {
+bool row_impl(const char* name, const char* help, float right_reserve, const char* warning, const char* tool_tooltip)
 {
     const ImGuiStyle& s = ImGui::GetStyle();
     const float avail = ImGui::GetContentRegionAvail().x;
     // 40% for the name: the longest ("Forward / back") fits, and the value
     // gets the room it loses to the reset slot.
-    const float w = std::floor(avail * 0.40f);
     const float h = ImGui::GetFrameHeight();
+    const float full = std::floor(avail * 0.40f);
+    // A tool button takes the end of the name bar: a square, after a thin gap.
+    const float gap = 2.0f;
+    const float w = tool_tooltip ? std::max(h, full - h - gap) : full;
     const ImVec2 p = ImGui::GetCursorScreenPos();
     ImGui::PushID(name);
     ImGui::InvisibleButton("##row", ImVec2(w, h));
     const bool hovered = ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled);
+    bool tool_clicked = false;
+    if (tool_tooltip) {
+        ImGui::SameLine(0, gap);
+        const ImVec2 tp = ImGui::GetCursorScreenPos();
+        tool_clicked = ImGui::InvisibleButton("##tool", ImVec2(h, h));
+        const bool tool_hovered = ImGui::IsItemHovered();
+        ImDrawList* tdl = ImGui::GetWindowDrawList();
+        tdl->AddRectFilled(tp, ImVec2(tp.x + h, tp.y + h), ImGui::GetColorU32(tool_hovered ? c(kValueActive) : c(kRowHover)));
+        draw_calculator(tdl, tp, h, ImGui::GetColorU32(tool_hovered ? c(kCyan) : c(kText)));
+        if (tool_hovered) ImGui::SetTooltip("%s", tool_tooltip);
+    }
     ImGui::PopID();
     ImDrawList* dl = ImGui::GetWindowDrawList();
     dl->AddRectFilled(p, ImVec2(p.x + w, p.y + h), ImGui::GetColorU32(c(hovered && help ? IM_COL32(0x4c, 0x4c, 0x4c, 0xff) : kRowHover)));
@@ -223,7 +270,9 @@ void row(const char* name, const char* help, float right_reserve, const char* wa
     // it is dragged (the reset appears as soon as the value differs).
     g_value_w = std::max(1.0f, ImGui::GetContentRegionAvail().x - reset_slot() - right_reserve);
     ImGui::SetNextItemWidth(g_value_w);
+    return tool_clicked;
 }
+} // namespace
 
 float value_width() { return g_value_w; }
 

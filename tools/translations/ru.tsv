@@ -232,7 +232,7 @@ Press the new keys... (Esc cancels)	Нажмите новые клавиши... 
 Hotkey is now %s	Теперь сочетание %s
 ON THE GAME SCREEN	НА ЭКРАНЕ ИГРЫ
 Show the views	Показывать виды
-Outlines every view on the game screen; the selected one is highlighted.\nDrag the inside of a view to move it, an edge or corner to resize it.\nEdges stick to the window, the screens, the other views and the HUD.\nHold Alt while dragging to place it freely, Ctrl to resize from the center.\nDelete removes the selected view.	Обводит каждый вид на экране игры; выбранный подсвечивается.\nПеретащите внутреннюю часть вида, чтобы переместить его, край или угол, чтобы изменить размер.\nКрая прилипают к окну, экранам, другим видам и HUD.\nДержите Alt при перетаскивании для свободного размещения, Ctrl для изменения размера от центра.\nDelete удаляет выбранный вид.
+Outlines every view on the game screen; the selected one is highlighted.\nDrag the inside of a view to move it, an edge or corner to resize it.\nEdges stick to the window, the screens, the other views and the HUD.\nHold Alt while dragging to place it freely, Ctrl to resize from the center.\nDelete removes the selected view.\nCtrl+Left/Right opens the previous or next view, Ctrl+1 to 9 a view by its tab.	Обводит каждый вид на экране игры; выбранный подсвечивается.\nПеретащите внутреннюю часть вида, чтобы переместить его, край или угол, чтобы изменить размер.\nКрая прилипают к окну, экранам, другим видам и HUD.\nДержите Alt при перетаскивании для свободного размещения, Ctrl для изменения размера от центра.\nDelete удаляет выбранный вид.\nCtrl+Влево/Вправо открывает предыдущий или следующий вид, Ctrl+1–9 вид по его вкладке.
 Show the HUD	Показывать HUD
 A yellow bar along the bottom of the game screen marks where the game\ndraws its HUD and menus (set on the HUD page).\nViews still stick to its edges when it is hidden.	Жёлтая полоса внизу экрана игры показывает, где игра\nрисует HUD и меню (задаётся на странице HUD).\nВиды прилипают к её краям, даже когда она скрыта.
 Screens side by side	Экраны рядом
@@ -316,3 +316,24 @@ Translations made with AI: they may have mistakes.	Переведено с по�
 {key} types text, so it needs Ctrl or Alt	{key} вводит текст, поэтому нужен Ctrl или Alt
 using %s	используется %s
 choose another hotkey in Settings	выберите другое сочетание в Настройках
+Work it out from your screen and how far you sit	Рассчитать по экрану и расстоянию, на котором вы сидите
+Field of view from your screen	Угол обзора по вашему экрану
+Works out the field of view that shows things at their real size, from your screen's size and how far you sit from it.	Рассчитывает угол обзора, при котором всё видно в реальном размере, по размеру экрана и расстоянию, на котором вы сидите.
+Screen size	Размер экрана
+Distance from your eyes	Расстояние до глаз
+From your eyes to the screen in front of you, sitting as you drive.	От ваших глаз до экрана перед вами, сидя как за рулём.
+Gap between screens	Зазор между экранами
+From the edge of one screen's picture to the next: the two bezels. Used to turn the views.	От края изображения одного экрана до следующего: две рамки. Нужен для поворота видов.
+Units	Единицы
+The screen's picture: %s wide.	Изображение экрана: ширина %s.
+That view is gone.	Этого вида больше нет.
+Too close: this view would cover 179 degrees or more.	Слишком близко: этот вид охватил бы 179 градусов или больше.
+'%s' covers %.1f%s	'%s' охватывает %.1f%s
+Use %.1f%s	Использовать %.1f%s
+'%s' now covers %.1f%s	'%s' теперь охватывает %.1f%s
+Apply to all views	Применить ко всем видам
+Field of view and turn set on every view - Save to keep them	Угол обзора и поворот заданы для всех видов - Сохранить, чтобы оставить
+Each view gets the angle of its part of the screens and is turned toward it.\nFor screens turned to face you. Turn, in views goes back to 0 and Vertical to Auto.	Каждый вид получает угол своей части экранов и поворачивается к ней.\nДля экранов, повёрнутых к вам. Поворот, в видах возвращается к 0, а По вертикали — к Авто.
+One monitor's diagonal in inches, as sold (27, 32...). Its shape comes from the game window.	Диагональ одного монитора в дюймах, как при покупке (27, 32...). Форма берётся из окна игры.
+Each monitor's picture: %s wide.	Изображение каждого монитора: ширина %s.
+Needs two views or more.	Нужно два вида или больше.

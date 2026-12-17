@@ -124,6 +124,41 @@ std::vector<std::string> panorama_commands(const Panorama& p);
 // Which way positive heading_offset turns. Set from in-game testing.
 extern const float kHeadingLeftSign;
 
+// --- Field of view from the player's screens --------------------------------
+//
+// The "correct" field of view: a view covers the same angle in the game as
+// its part of the real screen covers in the player's sight, so the road looks
+// as it would through the windshield. For one screen of width w seen from d:
+// 2 * atan(w / 2d). With several screens side by side (Eyefinity / Surround),
+// each one is taken as turned to face the eyes, the gap between two screens'
+// pictures (the bezels) adding its own angle.
+
+struct Screens {
+    float diagonal_cm = 0; // one screen's picture, corner to corner
+    float aspect = 16.0f / 9.0f; // one screen's width / height
+    int across = 1;        // side by side, in one game window
+    float distance_cm = 0; // eyes to the screen in front of them
+    float gap_cm = 0;      // between the pictures of two screens
+};
+
+// Width of one screen's picture. 0 when the screens are not set.
+float screen_width_cm(const Screens& s);
+
+// The angle from straight ahead to the point at `x` across the game window
+// (0 = left edge, 1 = right), degrees, + to the right.
+float sight_angle(const Screens& s, float x);
+
+struct Aim {
+    float fov = 0;     // horizontal_fov_override, degrees
+    float heading = 0; // heading_offset, degrees (kHeadingLeftSign applied)
+};
+
+// The view spanning x0..x1 of the window: the angle it covers, and where it
+// looks. Exact for a view that fills whole screens; close for one that does
+// not (the game's view is always centered on where it looks). Empty when the
+// screens are not set or the view would cover 179 degrees or more.
+std::optional<Aim> aim(const Screens& s, float x0, float x1);
+
 // Where the game keeps the file: <Documents>\<game folder>\multimon_config.sii
 // game_id: "ats" or "eut2" (from the SDK). Empty when unknown.
 std::wstring config_dir(const char* game_id);
