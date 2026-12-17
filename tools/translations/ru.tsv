@@ -20,6 +20,7 @@ Layout '%s' updated with the current views	Раскладка '%s' обновл�
 Layout '%s' saved	Раскладка '%s' сохранена
 Could not read layout '%s'	Не удалось прочитать раскладку '%s'
 Layout '%s' loaded - Save to keep it	Раскладка '%s' загружена - Сохранить, чтобы оставить
+Layout '%s' loaded - Save to keep it. Renamed views the game's commands cannot reach: %s	Раскладка '%s' загружена - Сохранить, чтобы оставить. Переименованы виды, до которых не доходят команды игры: %s
 Could not apply %s through the file	Не удалось применить %s через файл
 The game kept %s = %s on '%s' (sent %s)	Игра оставила %s = %s для '%s' (отправлено: %s)
 Turn %s OFF on '%s'?	ВЫКЛЮЧИТЬ %s для '%s'?

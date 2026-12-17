@@ -20,6 +20,7 @@ Layout '%s' updated with the current views	Układ '%s' zaktualizowany bieżącym
 Layout '%s' saved	Układ '%s' zapisany
 Could not read layout '%s'	Nie udało się odczytać układu '%s'
 Layout '%s' loaded - Save to keep it	Układ '%s' wczytany - Zapisz, aby go zachować
+Layout '%s' loaded - Save to keep it. Renamed views the game's commands cannot reach: %s	Układ '%s' wczytany - Zapisz, aby go zachować. Zmieniono nazwy widoków, do których polecenia gry nie docierają: %s
 Could not apply %s through the file	Nie udało się zastosować %s przez plik
 The game kept %s = %s on '%s' (sent %s)	Gra zachowała %s = %s w '%s' (wysłano: %s)
 Turn %s OFF on '%s'?	WYŁĄCZYĆ %s w '%s'?

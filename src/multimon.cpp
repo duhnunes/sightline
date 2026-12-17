@@ -242,6 +242,61 @@ std::optional<std::string> patch_attribute(const std::string& text, const std::s
     return std::nullopt;
 }
 
+bool command_safe_name(const std::string& name)
+{
+    if (name.empty() || name == "ui") return false;
+    for (unsigned char c : name)
+        if (!(std::isalnum(c) && c < 0x80) && c != '_') return false;
+    return true;
+}
+
+namespace {
+constexpr size_t kMaxViewName = 31; // what the Rename field takes
+
+std::string safe_version(const std::string& name)
+{
+    std::string out;
+    for (unsigned char c : name) {
+        const bool keep = (std::isalnum(c) && c < 0x80) || c == '_';
+        if (keep) out.push_back(static_cast<char>(c));
+        else if (!out.empty() && out.back() != '_') out.push_back('_');
+    }
+    while (!out.empty() && out.back() == '_') out.pop_back();
+    if (out.size() > kMaxViewName) out.resize(kMaxViewName);
+    if (out.empty() || out == "ui") out = "view";
+    return out;
+}
+} // namespace
+
+std::string fix_view_names(const std::string& text, std::vector<Rename>* renames)
+{
+    const ParseResult parsed = parse(text);
+    if (!parsed.config) return text;
+    std::vector<std::string> taken;
+    for (const Monitor& m : parsed.config->monitors)
+        if (command_safe_name(m.name)) taken.push_back(m.name);
+    auto is_taken = [&](const std::string& n) { return std::find(taken.begin(), taken.end(), n) != taken.end(); };
+
+    std::string out = text;
+    for (const Monitor& m : parsed.config->monitors) {
+        if (m.name.empty() || command_safe_name(m.name)) continue;
+        const std::string base = safe_version(m.name);
+        std::string name = base;
+        for (int i = 2; is_taken(name); ++i) {
+            const std::string suffix = "_" + std::to_string(i);
+            name = base.substr(0, std::min(base.size(), kMaxViewName - suffix.size())) + suffix;
+        }
+        // Views are patched in file order, and patch_attribute changes the
+        // first view still carrying the old name, so duplicates work too.
+        auto patched = patch_attribute(out, m.name, "name", name);
+        if (!patched) continue;
+        out = std::move(*patched);
+        taken.push_back(name);
+        if (renames) renames->push_back({m.name, name});
+    }
+    return out;
+}
+
 ParseResult load_file(const std::wstring& path)
 {
     std::ifstream f(path, std::ios::binary);

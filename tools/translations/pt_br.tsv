@@ -20,6 +20,7 @@ Layout '%s' updated with the current views	Layout '%s' atualizado com as vistas 
 Layout '%s' saved	Layout '%s' salvo
 Could not read layout '%s'	Não foi possível ler o layout '%s'
 Layout '%s' loaded - Save to keep it	Layout '%s' carregado - Salvar para mantê-lo
+Layout '%s' loaded - Save to keep it. Renamed views the game's commands cannot reach: %s	Layout '%s' carregado - Salvar para mantê-lo. Vistas renomeadas que os comandos do jogo não alcançam: %s
 Could not apply %s through the file	Não foi possível aplicar %s pelo arquivo
 The game kept %s = %s on '%s' (sent %s)	O jogo manteve %s = %s em '%s' (enviado %s)
 Turn %s OFF on '%s'?	Desligar %s em '%s'?

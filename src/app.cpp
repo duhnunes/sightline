@@ -281,13 +281,7 @@ void on_first_open()
     }
 }
 
-bool valid_name(const char* s)
-{
-    if (!*s || std::strcmp(s, "ui") == 0) return false;
-    for (const char* p = s; *p; ++p)
-        if (!std::isalnum(static_cast<unsigned char>(*p)) && *p != '_') return false;
-    return true;
-}
+bool valid_name(const char* s) { return multimon::command_safe_name(s); }
 
 // --- Sightline's folder: backups, settings, layouts (store.h) ------------
 
@@ -462,8 +456,20 @@ std::optional<std::string> current_game_bytes()
 
 // Run a configuration in the game WITHOUT making it the user's file: write it,
 // reload, re-apply the HUD (reload ignores it), put the user's file back.
-bool run_config_bytes(const std::string& bytes)
+// Views renamed by the last run_config_bytes ("a b -> a_b, ..."), for the
+// message of whoever called it; empty when none was.
+std::string g_renamed_views;
+
+bool run_config_bytes(const std::string& raw)
 {
+    // A layout made by hand or by another tool can name a view "my view": the
+    // game loads it, but every command for it would reach only "my".
+    std::vector<multimon::Rename> renames;
+    const std::string bytes = multimon::fix_view_names(raw, &renames);
+    g_renamed_views.clear();
+    for (const multimon::Rename& r : renames)
+        g_renamed_views += (g_renamed_views.empty() ? "" : ", ") + ("'" + r.from + "' -> " + r.to);
+    for (const multimon::Rename& r : renames) log::line("app: view '%s' renamed to %s", r.from.c_str(), r.to.c_str());
     auto parsed = multimon::parse(bytes);
     if (!parsed.config) { status(true, T("Not a valid multimon_config: %s"), parsed.error.c_str()); return false; }
     // A file with no views crashes the game when it draws (see templates()).
@@ -624,7 +630,10 @@ void load_layout(const std::string& name)
     if (run_config_bytes(*bytes)) {
         g_dirty = true;
         g_active_layout = name;
-        status(false, T("Layout '%s' loaded - Save to keep it"), name.c_str());
+        if (g_renamed_views.empty()) status(false, T("Layout '%s' loaded - Save to keep it"), name.c_str());
+        else
+            status(false, T("Layout '%s' loaded - Save to keep it. Renamed views the game's commands cannot reach: %s"),
+                   name.c_str(), g_renamed_views.c_str());
     }
 }
 

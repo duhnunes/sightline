@@ -20,6 +20,7 @@ Layout '%s' updated with the current views	'%s' düzeni mevcut görünümlerle g
 Layout '%s' saved	'%s' düzeni kaydedildi
 Could not read layout '%s'	'%s' düzeni okunamadı
 Layout '%s' loaded - Save to keep it	'%s' düzeni yüklendi - Korumak için Kaydet
+Layout '%s' loaded - Save to keep it. Renamed views the game's commands cannot reach: %s	'%s' düzeni yüklendi - Korumak için Kaydet. Oyunun komutlarının ulaşamadığı görünümler yeniden adlandırıldı: %s
 Could not apply %s through the file	%s dosya üzerinden uygulanamadı
 The game kept %s = %s on '%s' (sent %s)	Oyun %s = %s değerini '%s' üzerinde tuttu (gönderilen: %s)
 Turn %s OFF on '%s'?	%s, '%s' üzerinde KAPATILSIN mı?

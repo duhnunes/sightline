@@ -20,6 +20,7 @@ Layout '%s' updated with the current views	Rozvržení '%s' aktualizováno aktu�
 Layout '%s' saved	Rozvržení '%s' uloženo
 Could not read layout '%s'	Rozvržení '%s' nelze načíst
 Layout '%s' loaded - Save to keep it	Rozvržení '%s' načteno - Uložit pro jeho zachování
+Layout '%s' loaded - Save to keep it. Renamed views the game's commands cannot reach: %s	Rozvržení '%s' načteno - Uložit pro jeho zachování. Přejmenované pohledy, na které příkazy hry nedosáhnou: %s
 Could not apply %s through the file	%s nelze použít přes soubor
 The game kept %s = %s on '%s' (sent %s)	Hra ponechala %s = %s u '%s' (odesláno: %s)
 Turn %s OFF on '%s'?	VYPNOUT %s u '%s'?

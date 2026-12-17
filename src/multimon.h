@@ -67,6 +67,21 @@ ParseResult load_file(const std::wstring& path);
 std::optional<std::string> patch_attribute(const std::string& text, const std::string& monitor, const char* attribute,
                                            const std::string& value);
 
+// A name the game's console commands can reach: letters, digits and '_', and
+// not "ui" (the HUD's target). The file format takes any quoted name
+// (`name: "my view"`), but a command reads only the first word ("my").
+bool command_safe_name(const std::string& name);
+
+struct Rename {
+    std::string from, to;
+};
+
+// Gives every view whose name the commands cannot reach a name they can
+// ("my view" -> "my_view"), unique among the views, keeping the rest of the
+// text byte-for-byte. Views with no name are left as they are. Returns the
+// text unchanged when there is nothing to rename.
+std::string fix_view_names(const std::string& text, std::vector<Rename>* renames = nullptr);
+
 // The same configuration saved twice differs only in the unit ids the game
 // generates on every save ("_nameless.245.3734.84e8"): this drops them, so two
 // snapshots can be compared (undo skips steps where nothing changed).

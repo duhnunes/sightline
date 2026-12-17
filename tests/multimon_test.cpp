@@ -195,6 +195,49 @@ int main()
         CHECK(summary(s) == "1 view" + dot + "HUD 25-75 %" + dot + "cabin hidden", "summary: custom HUD, cabin hidden");
     }
 
+    // 7b) view names the console commands cannot reach
+    {
+        CHECK(command_safe_name("left") && command_safe_name("pano_1") && command_safe_name("A9"), "safe names");
+        CHECK(!command_safe_name("") && !command_safe_name("ui") && !command_safe_name("my view") &&
+                  !command_safe_name("tela\xc3\xa0") && !command_safe_name("a-b"),
+              "unsafe names");
+        auto unit = [](const char* id, const char* name) {
+            return std::string("monitor_config : ") + id + " {\n name: " + name +
+                   "\n normalized_x: 0\n normalized_y: 0\n normalized_width: 1\n normalized_height: 1\n}\n";
+        };
+        const std::string text = std::string("SiiNunit\n{\nmultimon_config : _nameless.1 {\n normalized_ui_x: 0\n"
+                                             " normalized_ui_width: 1\n monitors: 6\n") +
+                                 " monitors[0]: _nameless.a\n monitors[1]: _nameless.b\n monitors[2]: _nameless.c\n"
+                                 " monitors[3]: _nameless.d\n monitors[4]: _nameless.e\n monitors[5]: _nameless.f\n}\n\n" +
+                                 unit("_nameless.a", "\"my view\"") + unit("_nameless.b", "my_view") +
+                                 unit("_nameless.c", "\"my view\"") + unit("_nameless.d", "ui") +
+                                 unit("_nameless.e", "\"???\"") + unit("_nameless.f", "\"tela \xc3\xa0 esquerda\"") + "}\n";
+        std::vector<Rename> renames;
+        const std::string fixed = fix_view_names(text, &renames);
+        auto fr = parse(fixed);
+        CHECK(fr.config && fr.config->monitors.size() == 6, "fixed text still parses");
+        if (fr.config) {
+            const auto& v = fr.config->monitors;
+            CHECK(v[0].name == "my_view_2" && v[1].name == "my_view" && v[2].name == "my_view_3",
+                  "space -> '_', unique against existing and repeated names");
+            CHECK(v[3].name == "view" && v[4].name == "view_2", "'ui' and a name of symbols get 'view'");
+            CHECK(v[5].name == "tela_esquerda", "non-ASCII letters dropped");
+            bool all_safe = true;
+            for (const auto& m : v) all_safe = all_safe && command_safe_name(m.name);
+            CHECK(all_safe, "every name is safe after fixing");
+        }
+        CHECK(renames.size() == 5 && renames[0].from == "my view" && renames[0].to == "my_view_2", "renames reported");
+        std::string real;
+        {
+            std::ifstream f("tests\\data\\two_monitors.sii", std::ios::binary);
+            std::stringstream ss;
+            ss << f.rdbuf();
+            real = ss.str();
+        }
+        std::vector<Rename> none;
+        CHECK(fix_view_names(real, &none) == real && none.empty(), "safe names: text unchanged byte for byte");
+    }
+
     // 8) where the file lives
     const std::wstring dir = config_dir("ats");
     CHECK(dir.size() > 24 && dir.substr(dir.size() - 24) == L"American Truck Simulator", "ATS documents folder");
