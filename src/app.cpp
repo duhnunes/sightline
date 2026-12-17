@@ -3035,7 +3035,10 @@ void draw()
     // ImGui gets none, so choosing Ctrl+Z as the hotkey undoes nothing.
     // Handled before the sections are drawn, because undo rebuilds the monitor list.
     const ImGuiIO& io = ImGui::GetIO();
-    if (io.KeyCtrl && !io.KeyAlt && !io.WantTextInput && !ImGui::IsAnyItemActive() && !g_view_drag.active) {
+    // Shortcuts only while Sightline has the keyboard: its window focused (not
+    // another plugin's) and no plugin capturing input after it.
+    const bool focused = ImGui::IsWindowFocused(ImGuiFocusedFlags_RootAndChildWindows) && host::owns_input();
+    if (focused && io.KeyCtrl && !io.KeyAlt && !io.WantTextInput && !ImGui::IsAnyItemActive() && !g_view_drag.active) {
         if (ImGui::IsKeyPressed(ImGuiKey_Z, false)) {
             if (io.KeyShift) redo();
             else undo();
@@ -3044,7 +3047,7 @@ void draw()
         }
     }
     // Delete removes the selected view (Layout page only, nothing typed or open).
-    if (g_page == kLayout && g_mode == 4 && g_selected >= 0 && g_selected < static_cast<int>(g_cfg.monitors.size()) &&
+    if (focused && g_page == kLayout && g_mode == 4 && g_selected >= 0 && g_selected < static_cast<int>(g_cfg.monitors.size()) &&
         !io.KeyCtrl && !io.KeyAlt && !io.KeyShift && !io.WantTextInput && !ImGui::IsAnyItemActive() &&
         !g_view_drag.active && !ImGui::IsPopupOpen("", ImGuiPopupFlags_AnyPopupId) &&
         ImGui::IsKeyPressed(ImGuiKey_Delete, false))
@@ -3052,7 +3055,7 @@ void draw()
     // Ctrl+Left / Ctrl+Right open the previous / next view (round the end),
     // Ctrl+1 to 9 the view of that tab. Not while typing: text fields move by
     // word with Ctrl+arrows.
-    if (g_page == kLayout && g_mode == 4 && !g_cfg.monitors.empty() && io.KeyCtrl && !io.KeyAlt && !io.KeyShift &&
+    if (focused && g_page == kLayout && g_mode == 4 && !g_cfg.monitors.empty() && io.KeyCtrl && !io.KeyAlt && !io.KeyShift &&
         !io.WantTextInput && !ImGui::IsAnyItemActive() && !g_view_drag.active &&
         !ImGui::IsPopupOpen("", ImGuiPopupFlags_AnyPopupId)) {
         const int n = static_cast<int>(g_cfg.monitors.size());

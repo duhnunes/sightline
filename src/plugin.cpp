@@ -135,6 +135,8 @@ namespace sl::host {
 
 bool visible() { return g_visible; }
 
+bool owns_input() { return g_capture && tspe::input->owns_capture(tspe::self) != 0; }
+
 void set_visible(bool v)
 {
     if (v == g_visible) return;

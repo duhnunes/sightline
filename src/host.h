@@ -17,6 +17,9 @@ namespace sl::host {
 // The window. While it is shown, TSPE takes the mouse and keyboard from the
 // game (the game's own cursor moves the window, like with its console).
 bool visible();
+// True when Sightline holds the newest input capture: no other plugin opened
+// a window over it. Its keyboard shortcuts react only then.
+bool owns_input();
 void set_visible(bool v);
 
 // The key combination that shows and hides the window. False when TSPE

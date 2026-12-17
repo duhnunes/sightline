@@ -77,6 +77,7 @@ static ImFont* g_fonts[4] = {};
 namespace sl::host {
 static hotkey::Hotkey g_key = *hotkey::parse(hotkey::kDefault);
 bool visible() { return true; }
+bool owns_input() { return true; }
 void set_visible(bool) {}
 bool set_hotkey(const hotkey::Hotkey& h, Refusal*, std::string*) { g_key = h; return true; }
 const hotkey::Hotkey& current_hotkey() { return g_key; }
