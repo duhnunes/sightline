@@ -23,7 +23,7 @@ BEGIN
             VALUE "ProductVersion",  SIGHTLINE_VERSION
             VALUE "LegalCopyright",  "Copyright (C) 2026 duhnunes. MIT License."
             VALUE "LegalTrademarks", "Unofficial community project. Not affiliated with or endorsed by SCS Software. American Truck Simulator and Euro Truck Simulator 2 are trademarks of SCS Software."
-            VALUE "Comments",        "Needs TSPE. Get Sightline from https://docs.duhnunes.dev/sightline"
+            VALUE "Comments",        "Needs TSPE. Get Sightline from https://duhnunes.dev/orbit#sightline"
         END
     END
     BLOCK "VarFileInfo"

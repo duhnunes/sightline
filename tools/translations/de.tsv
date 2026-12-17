@@ -254,8 +254,6 @@ The game closes and Steam opens it again.	Das Spiel schließt sich und Steam öf
 Turn off and close the game	Ausschalten und Spiel schließen
 ABOUT	ÜBER
 Unofficial community tool, not affiliated with or endorsed by SCS Software.	Inoffizielles Community-Werkzeug, nicht mit SCS Software verbunden oder von ihr unterstützt.
-Help:	Hilfe:
-Opens the guide in your browser (the game goes to the background).	Öffnet die Anleitung im Browser (das Spiel geht in den Hintergrund).
 Settings file:	Einstellungsdatei:
 Shows the file in Explorer. Edit it with the game closed, or run `tspe reload sightline` after.	Zeigt die Datei im Explorer. Bearbeite sie bei geschlossenem Spiel oder führe danach `tspe reload sightline` aus.
 Multimon mode is off. The game saves and closes...	Der Multimon-Modus ist aus. Das Spiel speichert und schließt sich...

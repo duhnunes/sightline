@@ -29,11 +29,8 @@ there. Your layouts, backups and settings are copied from
 Documents\<game>\.sightline\ to Documents\<game>\.tspe\sightline\ the
 first time Sightline 1.0 starts. The old folder is kept as it was.
 
-DOCUMENTATION
-https://docs.duhnunes.dev/sightline/docs
-
 DOWNLOADS AND UPDATES
-https://docs.duhnunes.dev/sightline
+https://duhnunes.dev/orbit#sightline
 
 LICENSE
 MIT. See LICENSE.txt and THIRD-PARTY-NOTICES.txt.

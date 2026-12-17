@@ -3,8 +3,7 @@
   <h1>Sightline</h1>
   <p>An in-game multi-monitor editor for American Truck Simulator and Euro Truck Simulator 2</p>
   <p>
-    <a href="https://docs.duhnunes.dev/sightline"><img src="https://img.shields.io/github/v/release/duhnunes/sightline?display_name=tag&style=for-the-badge&color=28C8FF&label=release" alt="Latest release" /></a>
-    <a href="https://docs.duhnunes.dev/sightline/docs"><img src="https://img.shields.io/badge/docs-read%20online-28C8FF?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Documentation" /></a>
+    <a href="https://duhnunes.dev/orbit#sightline"><img src="https://img.shields.io/github/v/release/duhnunes/sightline?display_name=tag&style=for-the-badge&color=28C8FF&label=release" alt="Latest release" /></a>
   </p>
 </div>
 
@@ -31,9 +30,9 @@ Sightline lets you build and tune your multi-monitor setup from inside the game:
 
 ## Download and install
 
-Get `Sightline.zip` from [docs.duhnunes.dev/sightline/download](https://docs.duhnunes.dev/sightline/download) and follow the [installation guide](https://docs.duhnunes.dev/sightline/docs). In short: with TSPE installed, copy the `tspe` folder from the zip into `<game folder>\bin\win_x64\`, start the game and press **Ctrl+Shift+M**.
+Get the zip from [Sightline's page](https://duhnunes.dev/orbit#sightline). With TSPE installed, close the game, copy the `tspe` folder from the zip into `<game folder>\bin\win_x64\`, start the game and press **Ctrl+Shift+M**.
 
-Coming from Sightline 0.x: delete `bin\win_x64\plugins\sightline.dll` first. Your layouts, backups and settings are copied from `Documents\<game>\.sightline\` to `Documents\<game>\.tspe\sightline\` the first time Sightline 1.0 starts.
+Coming from Sightline 0.x: delete `bin\win_x64\plugins\sightline.dll` and `sightline.ini` first; while the old one is there, Sightline 1.0 stays off and says so in the game console. Your layouts, backups and settings are copied from `Documents\<game>\.sightline\` to `Documents\<game>\.tspe\sightline\` the first time Sightline 1.0 starts.
 
 ## This repository
 
@@ -44,7 +43,7 @@ Coming from Sightline 0.x: delete `bin\win_x64\plugins\sightline.dll` first. You
 | `tools/translations/` | The translations (`.tsv`); `python tools\translations.py` writes `src/lang_tables.cpp`. |
 | `third_party/` | The TSPE SDK and the Dear ImGui headers. |
 | `packaging/` | The release zip. |
-| `web/` | The documentation site, published at [docs.duhnunes.dev/sightline](https://docs.duhnunes.dev/sightline). |
+| `web/` | The old documentation site, to be removed. |
 
 ### Build the plugin
 

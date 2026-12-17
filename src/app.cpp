@@ -2426,14 +2426,6 @@ void draw_settings_page()
     ImGui::TextUnformatted("Sightline " SIGHTLINE_VERSION);
     ImGui::TextDisabled(T("Unofficial community tool, not affiliated with or endorsed by SCS Software."));
     ImGui::AlignTextToFramePadding();
-    ImGui::TextDisabled(T("Help:"));
-    ImGui::SameLine();
-    ImGui::PushStyleColor(ImGuiCol_TextLink, theme::accent());
-    if (ImGui::TextLink("docs.duhnunes.dev/sightline/docs"))
-        ShellExecuteW(nullptr, L"open", L"https://docs.duhnunes.dev/sightline/docs", nullptr, nullptr, SW_SHOWNORMAL);
-    ImGui::PopStyleColor();
-    if (ImGui::IsItemHovered()) ImGui::SetTooltip(T("Opens the guide in your browser (the game goes to the background)."));
-    ImGui::AlignTextToFramePadding();
     ImGui::TextDisabled(T("Settings file:"));
     ImGui::SameLine();
     const fs::path settings_file = g_sl_dir / "settings.ini";

@@ -1,9 +1,9 @@
 @echo off
 rem Builds a release zip: packaging\package.cmd <version>   (e.g. 1.0.0)
-rem Output: build\release\Sightline.zip
-rem The name never changes: the site's /download link points at
-rem github.com/duhnunes/sightline/releases/latest/download/Sightline.zip,
-rem so upload it to the release under that exact name. The version goes in the release title.
+rem Output: build\release\sightline.<version>.zip (e.g. sightline.1.0.1.zip)
+rem The name changes with every version, so the Download link on duhnunes.dev/orbit
+rem (duhnunes repo, web/content/plugins.ts) must point at the new release's file:
+rem github.com/duhnunes/sightline/releases/download/v<version>/sightline.<version>.zip
 setlocal
 if "%~1"=="" (
   echo usage: packaging\package.cmd ^<version^>
@@ -28,5 +28,5 @@ copy /y build\sightline.dll "%STAGE%\tspe\sightline\" >nul || exit /b 1
 copy /y packaging\LICENSE.txt "%STAGE%\" >nul || exit /b 1
 copy /y packaging\THIRD-PARTY-NOTICES.txt "%STAGE%\" >nul || exit /b 1
 copy /y packaging\README.txt "%STAGE%\" >nul || exit /b 1
-powershell -NoProfile -Command "Compress-Archive -Path '%STAGE%\*' -DestinationPath 'build\release\Sightline.zip' -Force" || exit /b 1
-echo [package] OK: build\release\Sightline.zip (version %~1)
+powershell -NoProfile -Command "Compress-Archive -Path '%STAGE%\*' -DestinationPath 'build\release\sightline.%~1.zip' -Force" || exit /b 1
+echo [package] OK: build\release\sightline.%~1.zip
