@@ -1,5 +1,0 @@
-# RDX is our own framework: its new releases are trusted right away
-# (same rule as scs-intellisense). Every other package keeps the age policy.
-minimumReleaseAgeExclude:
-  - '@lexibase/*'
-  - lucide-react@1.91.0

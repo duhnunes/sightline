@@ -2,9 +2,3 @@
 *.log
 
 /.claude/
-
-# The site (web/)
-/web/node_modules/
-/web/.next/
-/web/.rdx/
-/web/.env*.local

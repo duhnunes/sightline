@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./web/public/images/icons/web-app-manifest-192x192.png" width="128" alt="Sightline logo" />
+  <img src="./.github/logo.png" width="128" alt="Sightline logo" />
   <h1>Sightline</h1>
   <p>An in-game multi-monitor editor for American Truck Simulator and Euro Truck Simulator 2</p>
   <p>
@@ -43,22 +43,11 @@ Coming from Sightline 0.x: delete `bin\win_x64\plugins\sightline.dll` and `sight
 | `tools/translations/` | The translations (`.tsv`); `python tools\translations.py` writes `src/lang_tables.cpp`. |
 | `third_party/` | The TSPE SDK and the Dear ImGui headers. |
 | `packaging/` | The release zip. |
-| `web/` | The old documentation site, to be removed. |
 
 ### Build the plugin
 
 Requires Visual Studio 2022 Build Tools (MSVC, CMake, Ninja). Run `build.cmd`; the plugin is written to `build\sightline.dll`.
 
-### Run the site
-
-Requires Node.js 22.18+ or 24.11+ and pnpm. The site is built with [RDX](https://rdx-tool.vercel.app/).
-
-```bash
-cd web
-pnpm install
-pnpm dev
-```
-
 ## License
 
-[MIT](LICENSE), for the plugin and the site. Versions 0.x were closed source; their downloads stay on the [releases page](../../releases). Bundled code keeps its own license: Dear ImGui and the TSPE SDK (both MIT), see [THIRD-PARTY-NOTICES.txt](packaging/THIRD-PARTY-NOTICES.txt).
+[MIT](LICENSE). Versions 0.x were closed source; their downloads stay on the [releases page](../../releases). Bundled code keeps its own license: Dear ImGui and the TSPE SDK (both MIT), see [THIRD-PARTY-NOTICES.txt](packaging/THIRD-PARTY-NOTICES.txt).
