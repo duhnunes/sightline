@@ -3035,9 +3035,12 @@ void draw()
     // ImGui gets none, so choosing Ctrl+Z as the hotkey undoes nothing.
     // Handled before the sections are drawn, because undo rebuilds the monitor list.
     const ImGuiIO& io = ImGui::GetIO();
-    // Shortcuts only while Sightline has the keyboard: its window focused (not
-    // another plugin's) and no plugin capturing input after it.
-    const bool focused = ImGui::IsWindowFocused(ImGuiFocusedFlags_RootAndChildWindows) && host::owns_input();
+    // Shortcuts only while Sightline has the keyboard: no plugin capturing
+    // input after it, and its window focused, or no window at all (a click on
+    // the game screen, where the views are drawn, unfocuses every window).
+    // Another plugin's window in focus takes them.
+    const bool focused = host::owns_input() && (ImGui::IsWindowFocused(ImGuiFocusedFlags_RootAndChildWindows) ||
+                                                !ImGui::IsWindowFocused(ImGuiFocusedFlags_AnyWindow));
     if (focused && io.KeyCtrl && !io.KeyAlt && !io.WantTextInput && !ImGui::IsAnyItemActive() && !g_view_drag.active) {
         if (ImGui::IsKeyPressed(ImGuiKey_Z, false)) {
             if (io.KeyShift) redo();
